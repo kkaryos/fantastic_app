@@ -4,8 +4,6 @@ An interactive 3D virtual laboratory for exploring the FANTASTIC indirect-geomet
 
 ![FANTASTIC virtual instrument](fantastic-app/docs/images/fantastic-instrument.png)
 
-![Docker Compose container and application log](fantastic-app/docs/images/docker-compose-log.png)
-
 ## Run with Docker
 
 Requirements: Docker Engine and the Docker Compose plugin.
@@ -34,6 +32,17 @@ docker compose down              # stop and remove the app container
 ```
 
 The image is built from [fantastic-app/Dockerfile](fantastic-app/Dockerfile) and the service configuration is in [compose.yaml](compose.yaml).
+
+Example healthy container output:
+
+```text
+$ docker compose ps
+SERVICE   STATUS                   PORTS
+web       Up (healthy)             127.0.0.1:5173->5173/tcp
+
+$ docker compose logs --no-color --tail=10 web
+web-1  | FANTASTIC: http://0.0.0.0:5173
+```
 
 ### Deploy for private remote access
 
@@ -90,3 +99,7 @@ fantastic-app/assets/paper/  Manuscript reference figures
 fantastic-app/docs/          Deployment and scientific documentation
 fantastic-app/tests/         Node and browser checks
 ```
+
+## License
+
+No reuse license is included yet. Contact the repository owner before reusing or redistributing the code or bundled reference figures.

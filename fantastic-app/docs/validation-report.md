@@ -22,6 +22,6 @@ The automated suite covers existing coordinate, Bragg, TOF, Q, event-engine, geo
 - continuous wavelength rainbow endpoints and distinct intermediate hues;
 - editable source-frequency pulse spacing and flat-bank pulse acceptance.
 
-Historical full-data verification: **50 tests, 49 passed, 0 failed, 1 environment skip**. `npm run build` also completed successfully. This run used archived sample outputs that are not included in the repository. Archive integration cases are opt-in with `FANTASTIC_ARCHIVE_TESTS=1`; the default app and test run need no simulation data.
+Latest public-repository verification: **50 tests, 40 passed, 0 failed, 10 skipped**. The skipped cases require archived run files, which are not included in the repository; enable them with `FANTASTIC_ARCHIVE_TESTS=1` after adding compatible data under `fantastic-app/data/`. `npm run build` completed successfully without archive data.
 
 Browser rendering still requires a normal Firefox or Chromium session. The sandbox can prohibit local socket binding, in which case the existing server smoke test is reported as skipped.
