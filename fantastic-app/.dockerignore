@@ -4,3 +4,5 @@ node_modules
 backend/cache
 dist
 *.log
+data/**
+!data/.gitkeep

@@ -13,8 +13,8 @@ Requirements: Docker Engine and the Docker Compose plugin.
 From the repository root:
 
 ```sh
-git clone https://github.com/kkaryos/FANTASTIC_icone.git
-cd FANTASTIC_icone
+git clone https://github.com/kkaryos/fantastic_app.git
+cd fantastic_app
 docker compose up -d --build
 docker compose ps
 curl http://127.0.0.1:5173/api/health
@@ -46,15 +46,15 @@ tailscale serve status
 
 Use the HTTPS address reported by Tailscale Serve from an authorized device on the same tailnet. See [the deployment guide](fantastic-app/docs/tailscale-docker.md) for setup and troubleshooting.
 
-## Run without Docker
+## Run locally without Docker
 
-Requires Node.js 20 or newer. No npm packages need to be installed:
+Requires Node.js 20 or newer. From the repository root, start the app with:
 
 ```sh
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173). To create a static browser build:
+Open [http://localhost:5173](http://localhost:5173). Stop the server with `Ctrl+C`. No `npm install` step is needed. To create a static browser build:
 
 ```sh
 npm run build
@@ -72,9 +72,9 @@ The static build is written to `fantastic-app/dist/`. Static hosting includes th
 
 See [fantastic-app/README.md](fantastic-app/README.md) for the scientific conventions, project details, and data formats.
 
-## Optional local data
+## Optional archive data
 
-Archived runs and reduction datasets are not included in this repository. To make them available to the app, place them in the repository-level `solutions/`, `SQW/`, or `reduction_crystal/` folders. Docker mounts these directories read-only. The app opens normally without them; the archive workspaces will simply have no stored runs to display.
+Archive data is not required to run the app and is not included in this repository. To browse your own archived McStas runs, place them under `fantastic-app/data/`. Docker mounts this single app-local folder read-only. Without archive files, the archive workspaces open with no stored runs.
 
 Reference figures are included under `fantastic-app/assets/paper/`. They are served as reference material and are not parsed as experimental data.
 
@@ -85,6 +85,7 @@ compose.yaml                 Docker Compose deployment
 fantastic-app/Dockerfile     Application container image
 fantastic-app/src/           WebGL scene, physics, data and interface
 fantastic-app/backend/       Read-only archive API
+fantastic-app/data/          Optional local archive data
 fantastic-app/assets/paper/  Manuscript reference figures
 fantastic-app/docs/          Deployment and scientific documentation
 fantastic-app/tests/         Node and browser checks

@@ -18,7 +18,8 @@ Thumbs.db
 # Local instrument backups and packaged duplicates
 /.instrument_backups/
 /to_github_for_school/
-/AIP_template_fantastic_design/
+/fantastic-app/data/**
+!/fantastic-app/data/.gitkeep
 
 # Large/generated McStas and reduction outputs; keep source models/notebooks
 **/mccode.sim

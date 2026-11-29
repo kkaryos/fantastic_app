@@ -22,8 +22,8 @@ curl http://127.0.0.1:5173/api/health
 ```
 
 The web container listens on its internal interface, while Compose binds the
-host side of port 5173 exclusively to `127.0.0.1`. Optional school data folders
-are mounted read-only. Reference figures are included in the application image.
+host side of port 5173 exclusively to `127.0.0.1`. The optional app-local archive
+folder is mounted read-only. Reference figures are included in the application image.
 
 ## Publish privately through system Tailscale
 

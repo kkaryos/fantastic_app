@@ -1,10 +1,10 @@
 import {mcstasParameters as p} from './mcstasSnapshot.js';
-/** Metres, radians internally. Values marked currentSimulation are read from
- * solutions/full_instrument/full_instrument.instr in the parent project. */
+/** Metres, radians internally. The research profile and imported school-model
+ * snapshot are bundled here; the original source documents are not runtime inputs. */
 export const provenance={
-  manuscript:'AIP_template_fantastic_design/aiptemplate_fantastic_design.tex (full project-owner manuscript supplied in this checkout).',
+  manuscript:'FANTASTIC research-design profile bundled in this repository.',
   confirmedDesign:'Project manuscript: FANTASTIC is an indirect-geometry TOF design for the ICONE high-resolution target station.',
-  currentSimulation:'../solutions/full_instrument/full_instrument.instr (generated McStas full-bank model, 2026-10-11)',
+  currentSimulation:'Bundled McStas full-bank parameter snapshot, generated 2026-10-11.',
   reference:'Values supplied in the project brief; not present in the checked-in full-bank McStas geometry.',
   illustrative:'Educational rendering or transmission model; not verified hardware.'
 };

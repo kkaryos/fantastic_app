@@ -9,7 +9,7 @@ A local, dependency-free WebGL2 application for neutron-scattering schools and p
 ## Main workspaces
 
 - **Explore instrument:** the primary experience. It opens on the All channels animation: numbered neutron balls leave the sample, cross the filters, reflect at each of the 30 analysers and hit both detector tubes. Six spaced channels run in each wave by default; choose one channel or all 30 at once. The full sweep covers all 60 tube routes. The channel strip and detector-hit counter track progress, with replay buttons for individual channels, waves and flight stages. Balls stay opaque in a persistent overlay with continuous trails; short steady yellow bands mark the impact position on both detector tubes in a channel when either tube receives a hit. Their flight continues through the sample, filter and analyser without presentation pauses. The instrument redraws only when its view, geometry or detector highlights change. The Pulse journey preset retains the guide-to-detector view. The scene also includes flat 70 × 30 mm HOPG plates, 60 detector tubes, dimensions and camera presets. The rotating-analyser mode gives individual channels 3.8, 4.2 or 5.0 Å final wavelengths and recalculates their Bragg angles, reflections and detector intercepts.
-- **Open experiments:** discovers completed runs under approved SCHOOL folders, displays exact parameters and monitor headers, replays stored `I`, `I_err` and `N` bins, links detector selections to 3D, reduces archived powder intensity, drills Q–ΔE cells down to exact stored contributors, fits stored tunnelling peaks, and compares saved TOF spectra without rerunning McStas.
+- **Open experiments:** discovers completed runs under the optional `fantastic-app/data/` folder, displays exact parameters and monitor headers, replays stored `I`, `I_err` and `N` bins, links detector selections to 3D, reduces archived powder intensity, drills Q–ΔE cells down to exact stored contributors, fits stored tunnelling peaks, and compares saved TOF spectra without rerunning McStas.
 - **Plan Q–E:** calculates nominal central-ray kinematics for the paper design at 0° and +40° bank settings. It exposes the 30 channel centres and keeps the paper's ~60° effective acceptance separate from the 120° mechanical arc.
 - **From paper to instrument:** sixteen manuscript-linked chapters, bundled reference figures and a live PSC/AOC/BC time–distance model with selectable cascade, phases and physically stopped rejected rays.
 
@@ -22,20 +22,19 @@ Requires Node.js 20+ and a modern Firefox or Chromium browser with WebGL2 enable
 From the workspace root:
 
 ```sh
-npm install
 npm run dev
 ```
 
-The same commands also work inside `fantastic-app/`.
+No install step is needed. The same command also works inside `fantastic-app/`.
 
-Open the printed URL, normally `http://localhost:5173`. For a static deployment:
+Open the printed URL, normally `http://localhost:5173`. Press `Ctrl+C` to stop the server. For a static deployment:
 
 ```sh
 npm run build
 # serve the dist/ directory with any static HTTP server
 ```
 
-`npm install` does not fetch application dependencies. The renderer uses browser WebGL2 and native JavaScript modules. `npm run dev` also provides a read-only API on the same localhost origin. It scans only `solutions/`, `SQW/` and `reduction_crystal/`, canonicalizes each data path, and never executes notebooks or simulations.
+The renderer uses browser WebGL2 and native JavaScript modules. `npm run dev` also provides a read-only API on the same localhost origin. It scans only the optional `fantastic-app/data/` archive folder, canonicalizes each data path, and never executes notebooks or simulations. The app runs without archive data.
 
 ```sh
 npm run test
@@ -96,7 +95,7 @@ The optional UB input takes nine row-major values. Select whether the supplied m
 | Choppers | PSC 2.00 m, AOC 2.05 m, BC 19.00 m | absent | manuscript / absent school model |
 | Collimator | radial 0.300–0.800 m plus conceptual detector blades | absent | manuscript / absent school model |
 
-The school source is `../solutions/full_instrument/full_instrument.instr`, with geometry interpretation in `../reduce_powder.py` and `../instructions/mcstas_spectrometer_school_guide.tex`. The central configuration is [`src/config/fantasticGeometry.js`](src/config/fantasticGeometry.js). The supplied `../AIP_template_fantastic_design/aiptemplate_fantastic_design.tex` governs the independent **Research Design** preset; school `.instr`, notebook and per-run metadata govern the **School** and **Archived Run** views. The earlier 20° reference remains a labelled legacy preset.
+The research profile and imported school-model parameters are included in [`src/config/fantasticGeometry.js`](src/config/fantasticGeometry.js) and [`src/config/mcstasSnapshot.js`](src/config/mcstasSnapshot.js). Original manuscript files, instrument source files, and notebooks are not needed to run the application. The earlier 20° reference remains a labelled legacy preset.
 
 The checked-in full-bank detector coordinate chain places the detector arm vertically below each analyser, then rolls the tube frame so its active length is radial in the horizontal plane. The `0.500 m` parameter is arm separation, not central neutron flight length. At `λ_f = 4.0 Å`, the central reflected ray length is `0.500/sin(2θ_B) ≈ 0.5225 m`. At the brief's `λ_f = 4.2 Å`, it is `≈ 0.51225 m`. The brief's worked `1.368 m` final path and `1.452 ms` use a **nominal** 0.500 m analyser-to-detector *flight* distance; the McStas arm construction gives a slightly longer actual path. The live app always uses its configured geometry and computed hit position.
 
@@ -106,7 +105,7 @@ The guide walls use the `Elliptic_guide_gravity` ellipse with `dimensionsAt="mid
 
 ## Filters, choppers and focusing
 
-The checked-in full-bank file has **no filter and no chopper**. Chapter 4 shows transparent spinning discs from the separate `solutions/full_primary/full_primary_spectometer.instr` teaching beamline; its phase and slot illustrations do not gate full-bank events. Chapter 7 temporarily overlays the brief's reference filter radius and a smooth, explicitly illustrative transmission curve. With the reference profile active, a synthetic pulse can contain both transmitted and rejected filter events. Rejected histories stop at the filter.
+The bundled full-bank model has **no filter and no chopper**. Chapter 4 shows a separate teaching-beamline chopper example; its phase and slot illustrations do not gate full-bank events. Chapter 7 temporarily overlays the brief's reference filter radius and a smooth, explicitly illustrative transmission curve. With the reference profile active, a synthetic pulse can contain both transmitted and rejected filter events. Rejected histories stop at the filter.
 
 The normal Explore view renders every analyser as one flat 70 × 30 mm HOPG plate. The wavelength-selection animation rotates each complete plate from the nominal 4.2 Å orientation to select 3.8, 4.2 or 5.0 Å before the rays arrive. The separate vertical-focusing chapter exposes a 7 × 3 segment comparison; in focused mode each segment receives its own reflection normal and the event engine checks Bragg deviation against the configured mosaic. The mechanical curvature stays fixed and is best focused near the 4.2 Å design point. The thin bank rails use the configured channel arc and detector active span, but remain schematic because engineering CAD was not supplied. This is a geometrical demonstration, not a replacement for the full McStas curved-monochromator scattering kernel or a claim of perfect point focus.
 
@@ -115,8 +114,8 @@ The normal Explore view renders every analyser as one flat 70 × 30 mm HOPG plat
 From the repository root:
 
 ```sh
-npm run import:mcstas
-# or: node scripts/import-mcstas.mjs /absolute/path/to/updated.instr
+npm run import:mcstas -- /absolute/path/to/updated.instr
+# or: node fantastic-app/scripts/import-mcstas.mjs /absolute/path/to/updated.instr
 npm run test
 npm run build
 ```

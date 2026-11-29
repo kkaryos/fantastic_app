@@ -4,7 +4,7 @@ The application keeps three independent geometry truth sources.
 
 ## Research Design — ICONE/FANTASTIC
 
-Source: `AIP_template_fantastic_design/aiptemplate_fantastic_design.tex` and its supplied figures. Badge: **PAPER DESIGN**.
+Source: FANTASTIC research-design values captured in the bundled profile and figures. The original manuscript is not a runtime input. Badge: **PAPER DESIGN**.
 
 - ICONE HR station: 50 Hz, 400 μs accelerator pulse.
 - Guide: starts 0.50 m from moderator, length 35 m, ends 1.50 m before sample; 37 m nominal axial distance. Its four walls use the McStas `dimensionsAt="mid"` ellipse with `linx=0.6114 m`, `liny=1.0463 m`, `loutx=1.6825 m`, `louty=1.9453 m` and 0.12×0.12 m maximum aperture.
@@ -19,7 +19,7 @@ Where the manuscript supplies dimensions but no engineering transforms, the disp
 
 ## McStas School — full instrument
 
-Source: `solutions/full_instrument/full_instrument.instr`, its notebook and each selected run's `mccode.sim`. Badge: **SCHOOL MODEL** or **ARCHIVED MCCODE RUN**.
+Source: the bundled McStas parameter snapshot. Optional archived run metadata can be placed under `fantastic-app/data/`. Badge: **SCHOOL MODEL** or **ARCHIVED MCCODE RUN**.
 
 - Chopperless 35 m `Elliptic_guide_gravity`; source-to-sample nominal path 37 m.
 - The imported school guide focal values are evaluated with the same analytic component convention rather than treating focal distances as openings.

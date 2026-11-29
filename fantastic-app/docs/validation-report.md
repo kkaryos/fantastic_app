@@ -6,7 +6,7 @@ The automated suite covers existing coordinate, Bragg, TOF, Q, event-engine, geo
 - paper HOPG value `d=3.355 Å`, `λf=4.2 Å`;
 - per-run `mccode.sim` metadata;
 - strict three-block `array_2d(2,1000)` parsing;
-- 20–45 ms / 25 μs bin centres in the SQW2 archive;
+- 20–45 ms / 25 μs bin centres in archived monitor data;
 - discovery of complete 30-channel / 60-tube archives;
 - exact complete-bin replay integration;
 - rejection of paths outside approved roots.
@@ -22,6 +22,6 @@ The automated suite covers existing coordinate, Bragg, TOF, Q, event-engine, geo
 - continuous wavelength rainbow endpoints and distinct intermediate hues;
 - editable source-frequency pulse spacing and flat-bank pulse acceptance.
 
-Latest verification: **50 tests, 49 passed, 0 failed, 1 environment skip**. `npm run build` also completed successfully. The skipped development-server smoke test requires localhost socket binding, which this managed sandbox prohibits.
+Historical full-data verification: **50 tests, 49 passed, 0 failed, 1 environment skip**. `npm run build` also completed successfully. This run used archived sample outputs that are not included in the repository. Archive integration cases are opt-in with `FANTASTIC_ARCHIVE_TESTS=1`; the default app and test run need no simulation data.
 
 Browser rendering still requires a normal Firefox or Chromium session. The sandbox can prohibit local socket binding, in which case the existing server smoke test is reported as skipped.

@@ -4,11 +4,8 @@ import {createHash} from 'node:crypto';
 import {fitSkewedGaussian} from './science/fits.mjs';
 
 const ROOT=resolve(new URL('../..',import.meta.url).pathname);
-const ALLOWED=[
-  resolve(ROOT,'solutions'),
-  resolve(ROOT,'SQW'),
-  resolve(ROOT,'reduction_crystal')
-];
+const DATA_ROOT=resolve(ROOT,'fantastic-app','data');
+const ALLOWED=[DATA_ROOT];
 const MAX_TEXT=16*1024*1024;
 const MAX_POINTS=200000;
 
@@ -18,7 +15,7 @@ const number=v=>{const n=Number(v);return Number.isFinite(n)?n:v};
 async function canonicalAllowed(path){
   const candidate=await realpath(path);
   const ok=await Promise.all(ALLOWED.map(async root=>{try{const r=await realpath(root);return candidate===r||candidate.startsWith(r+sep)}catch{return false}}));
-  if(!ok.some(Boolean))throw Object.assign(new Error('Path is outside approved SCHOOL data roots'),{status:403});
+  if(!ok.some(Boolean))throw Object.assign(new Error('Path is outside approved app data folder'),{status:403});
   return candidate;
 }
 
@@ -211,4 +208,4 @@ export async function compareRuns(ids){
   return {classification:'ARCHIVED MCCODE RUN COMPARISON',runs:details.map((r,i)=>({id:r.id,name:r.name,relativePath:r.relativePath,ncount:r.simulation?.ncount??null,parameters:r.parameters,spectrum:spectra[i]})),parameterDifferences:differences,normalizations:['raw weighted intensity','per Ncount (explicit comparison only)'],warning:'McStas intensity is already normalized; raw mode does not divide by event count or Ncount.'};
 }
 
-export const security={ROOT,ALLOWED,canonicalAllowed};
+export const security={ROOT,DATA_ROOT,ALLOWED,canonicalAllowed};

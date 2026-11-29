@@ -6,7 +6,7 @@ Run from the repository root:
 npm run dev
 ```
 
-The development server binds to `127.0.0.1`, serves the static WebGL application and exposes the read-only `/api` archive service. Approved scan roots are declared in `fantastic-app/backend/library.mjs`; paths are canonicalized and checked again before every data read.
+The development server binds to `127.0.0.1`, serves the static WebGL application and exposes the read-only `/api` archive service. It scans only the optional `fantastic-app/data/` folder; paths are canonicalized and checked again before every data read. No archive files are needed to start the app.
 
 ```sh
 npm test
@@ -14,6 +14,8 @@ npm run build
 ```
 
 The static build copies the bundled manuscript figures from `fantastic-app/assets/paper` to `fantastic-app/dist/assets/paper`. Static hosting has no local archive API and reports that limitation in the experiments workspace.
+
+The default `npm test` run does not need archived run files. To enable the archive integration cases, add a compatible run tree under `fantastic-app/data/` and run `FANTASTIC_ARCHIVE_TESTS=1 npm test`.
 
 The current read-only API includes `/api/runs`, `/api/datasets`, per-run `/geometry`, `/monitors`, `/detectors`, monitor data and replay routes, `/api/runs/{id}/qe` with optional rectangular ROI bounds, `/api/runs/{id}/resolution`, and `/api/compare?ids=...`. Q–E ROI responses contain exact retained channel, tube and TOF-bin contributors. Comparisons preserve each run's own stored axis and McStas weighted intensity. Resolution responses contain the archived energy profile, skewed-Gaussian model, residuals and numerical FWHM.
 
