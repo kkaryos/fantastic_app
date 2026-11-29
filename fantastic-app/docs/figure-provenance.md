@@ -1,6 +1,6 @@
 # Figure provenance
 
-The repository bundles the 37 PDF/PNG scientific figures used by the application in `fantastic-app/assets/paper/`. The application exposes these assets as **PUBLISHED REFERENCE** panels. PDF or PNG pixels are never treated as raw numerical data.
+The repository bundles 34 PNG scientific figures in `fantastic-app/assets/paper/`. The application exposes these assets as **PUBLISHED REFERENCE** panels. PNG pixels are never treated as raw numerical data.
 
 Registered groups:
 
@@ -12,4 +12,4 @@ Registered groups:
 - Validations: helium powder reference and phonon slices/cuts.
 - Resolution: energy and Q resolution comparisons and skewed peak example.
 
-The interactive time-distance plot is an analytic widget derived from wavelength speed, periodic gate width and user-selected phase. It is labelled **WHAT-IF PREDICTION** and remains distinct from the supplied manuscript PDF.
+The interactive time-distance plot is an analytic widget derived from wavelength speed, periodic gate width and user-selected phase. It is labelled **WHAT-IF PREDICTION** and remains distinct from the supplied reference figures.

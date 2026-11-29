@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import {scanLibrary,scanDatasets,runDetail,runGeometry,runMonitors,runDetectors,monitorData,replay,powderMap,resolutionProfile,compareRuns} from '../backend/library.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const paperFigures=resolve(root,'assets','paper');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.pdf':'application/pdf','.png':'image/png'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png'};
 const port=Number(process.env.PORT||5173);
 const host=process.env.HOST||'127.0.0.1';
 const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value))};

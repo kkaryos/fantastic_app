@@ -6,7 +6,7 @@
 - McCode ASCII `array_2d(ny,nt)`: strict y-position by TOF parsing with three successive `I`, `I_err`, `N` blocks.
 - Existing application imports: trajectory JSON and reduced detector-bin CSV.
 - Dataset catalog metadata for allowlisted Parquet, CSV and NPZ products. Cataloging never implies event-level semantics.
-- Paper PDF/PNG assets: reference display only.
+- Bundled PNG figures: reference display only.
 
 ## Indexed but not yet interactively reduced
 

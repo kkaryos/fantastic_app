@@ -38,7 +38,7 @@ WebGL2 instrument rendering, 30 selectable analysers and 60 tubes, physical repr
 - NeXus event support when a real event file and its schema are supplied.
 - Imported or computed guide wall-hit ray histories and quantitative misalignment curves from raw simulation data.
 - Engineering sample-environment CAD, field maps and collision checking.
-- Quantitative manuscript filter, guide and resolution curves from their underlying numeric sources; current paper PDFs remain reference images. Archived tunnelling histograms have a separate run-specific fit workflow.
+- Quantitative manuscript filter, guide and resolution curves from their underlying numeric sources; bundled PNG figures remain reference images. Archived tunnelling histograms have a separate run-specific fit workflow.
 - Browser automation and cross-browser presentation QA on an unrestricted graphical host.
 
 No expensive McStas job or notebook was executed. No archived output or manuscript file was changed.
