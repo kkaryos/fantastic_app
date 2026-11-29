@@ -1,0 +1,11 @@
+import { rm,mkdir,cp,copyFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),out=resolve(root,'dist');
+await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
+await copyFile(resolve(root,'index.html'),resolve(out,'index.html'));
+await cp(resolve(root,'src'),resolve(out,'src'),{recursive:true});
+await mkdir(resolve(out,'assets'),{recursive:true});
+await cp(resolve(root,'assets','paper'),resolve(out,'assets','paper'),{recursive:true});
+await cp(resolve(root,'docs'),resolve(out,'docs'),{recursive:true});
+console.log(`Built ${out}`);

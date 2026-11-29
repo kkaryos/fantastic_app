@@ -1,0 +1,31 @@
+# Local editor and operating-system files
+.DS_Store
+.vscode/
+Thumbs.db
+
+# Local secrets and runtime state
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules/
+**/backend/cache/
+**/exports/
+
+# Generated builds and logs
+/fantastic-app/dist/
+**/*.log
+
+# Local instrument backups and packaged duplicates
+/.instrument_backups/
+/to_github_for_school/
+/AIP_template_fantastic_design/
+
+# Large/generated McStas and reduction outputs; keep source models/notebooks
+**/mccode.sim
+**/tube1_det*.dat
+**/tube2_det*.dat
+**/*.npz
+**/*.parquet
+**/*.out
+**/*.c
+**/.ipynb_checkpoints/

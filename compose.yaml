@@ -1,0 +1,30 @@
+name: fantastic-app
+
+services:
+  web:
+    build:
+      context: ./fantastic-app
+      dockerfile: Dockerfile
+    image: fantastic-school:local
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 5173
+      NODE_ENV: production
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./solutions:/opt/SCHOOL/solutions:ro
+      - ./SQW:/opt/SCHOOL/SQW:ro
+      - ./reduction_crystal:/opt/SCHOOL/reduction_crystal:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 20s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid

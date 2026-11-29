@@ -1,0 +1,13 @@
+{
+  "name": "fantastic-school-workspace",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Workspace scripts for the FANTASTIC interactive spectrometer",
+  "scripts": {
+    "dev": "node fantastic-app/scripts/dev.mjs",
+    "build": "node fantastic-app/scripts/build.mjs",
+    "test": "node fantastic-app/tests/run.mjs",
+    "import:mcstas": "node fantastic-app/scripts/import-mcstas.mjs"
+  }
+}
