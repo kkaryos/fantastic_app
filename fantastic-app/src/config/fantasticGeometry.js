@@ -13,7 +13,7 @@ const shared={
   guide:{lengthM:p.guide_length,sourceGapM:p.d_source_guide,sampleGapM:p.d_guide_sample,midWidthM:p.guide_xwidth,midHeightM:p.guide_yheight,linxM:p.linx,linyM:p.liny,loutxM:p.loutx,loutyM:p.louty,dimensionsAt:'mid',profile:'ellipse',supermirrorM:p.guide_supermirror_m,gravity:true},
   sample:{radiusM:p.sample_radius,heightM:p.sample_height,rotationYRad:0,shape:'cylinder'},
   sampleEnvironment:null,
-  analyser:{count:p.analyser_count,stepRad:p.analyser_step_deg*Math.PI/180,channelAnglesRad:p.analyser_angles_deg.map(a=>a*Math.PI/180),dSpacingA:p.analyser_d,mosaicArcmin:p.analyser_mosaic_h,columns:p.analyser_NH,rows:p.analyser_NV,gapM:p.analyser_gap},
+  analyser:{count:p.analyser_count,stepRad:p.analyser_step_deg*Math.PI/180,channelAnglesRad:p.analyser_angles_deg.map(a=>a*Math.PI/180),dSpacingA:p.analyser_d,mosaicArcmin:p.analyser_mosaic_h,columns:p.analyser_NV,rows:p.analyser_NH,gapM:p.analyser_gap},
   detector:{pairCombinedWidthM:p.detector_x,pairGapM:.0002,armVerticalSeparationM:p.analyser_detector_distance,activeLengthM:p.detector_y,tubesPerChannel:2,illustrativeTargetInsetM:.00025},
   choppers:[],
   filters:null,
@@ -29,7 +29,7 @@ export const profiles={
     sample:{...shared.sample,radiusM:.01,heightM:.02,translationsM:[.02,.02,.02],rotationRangeDeg:360,fineGoniometersDeg:5,accessDiameterM:.05,status:'proposed equipment'},
     sampleEnvironment:{selected:'magnet',status:'proposed equipment; conceptual mesh without engineering CAD',standardRangeK:[1.5,300],dilutionMinimumK:.03,furnaceMaximumK:800,
       magnet:{fieldT:10,boreM:.05,homogeneityPercent:2,homogeneityDiameterM:.01,horizontalAcceptanceDeg:120,verticalAcceptanceDeg:25}},
-    analyser:{...shared.analyser,count:30,startRad:0,stepRad:4*Math.PI/180,channelAnglesRad:Array.from({length:30},(_,i)=>i*4*Math.PI/180),radiusM:.868,finalWavelengthA:4.2,dSpacingA:3.355,widthM:.07,heightM:.03,columns:7,rows:3,focusHorizontal:false,focusVertical:true,bankOffsetRad:0,mechanicalArcDeg:120,effectiveCoverageDeg:60,maxRailOffsetDeg:40,positioningEnvelopeDeg:160,fixedCurvatureDesignWavelengthA:4.2,status:'user-specified 70 × 30 mm flat analyser; remaining values from literature manuscript'},
+    analyser:{...shared.analyser,count:30,startRad:0,stepRad:4*Math.PI/180,channelAnglesRad:Array.from({length:30},(_,i)=>i*4*Math.PI/180),radiusM:.868,finalWavelengthA:4.2,dSpacingA:3.355,widthM:.03,heightM:.07,columns:3,rows:7,focusHorizontal:false,focusVertical:true,bankOffsetRad:0,mechanicalArcDeg:120,effectiveCoverageDeg:60,maxRailOffsetDeg:40,positioningEnvelopeDeg:160,fixedCurvatureDesignWavelengthA:4.2,status:'requested 30 × 70 mm horizontal-by-vertical analyser orientation'},
     detector:{...shared.detector,pairCombinedWidthM:.076,pairGapM:.001,armVerticalSeparationM:.5,activeLengthM:.56,tubeDiameterM:.038,tubesPerChannel:2,status:'literature manuscript; exact support transform unavailable'},
     choppers:[
       {id:'PSC',sourceDistanceM:2,radiusM:.25,frequencyHz:50,phaseDeg:0,openingDeg:140,openingsDeg:[14,140],frequencyRangeHz:[50,300],role:'pulse shaping'},
@@ -43,13 +43,13 @@ export const profiles={
   current:{
     id:'current',name:'Checked-in full-bank McStas model',status:'currentSimulation',
     source:{...shared.source},guide:{...shared.guide},sample:{...shared.sample},sampleEnvironment:null,
-    analyser:{...shared.analyser,startRad:p.analyser_start_deg*Math.PI/180,radiusM:p.d_sample_analyser,finalWavelengthA:p.lambda_f,widthM:p.analyser_width,heightM:p.analyser_height,focusHorizontal:true,focusVertical:true,bankOffsetRad:p.offset*Math.PI/180},
+    analyser:{...shared.analyser,startRad:p.analyser_start_deg*Math.PI/180,radiusM:p.d_sample_analyser,finalWavelengthA:p.lambda_f,widthM:p.analyser_height,heightM:p.analyser_width,focusHorizontal:true,focusVertical:true,bankOffsetRad:p.offset*Math.PI/180},
     detector:{...shared.detector},choppers:[],filters:null,collimation:null,tof:{...shared.tof},visualization:{...shared.visualization}
   },
   reference:{
     id:'reference',name:'Brief reference geometry',status:'reference',
     source:{...shared.source},guide:{...shared.guide},sample:{...shared.sample},sampleEnvironment:null,
-    analyser:{...shared.analyser,count:30,startRad:20*Math.PI/180,stepRad:4*Math.PI/180,channelAnglesRad:Array.from({length:30},(_,i)=>(20+4*i)*Math.PI/180),radiusM:.868,finalWavelengthA:4.2,widthM:.07,heightM:.03,columns:7,rows:3,focusHorizontal:true,focusVertical:true,bankOffsetRad:0},
+    analyser:{...shared.analyser,count:30,startRad:20*Math.PI/180,stepRad:4*Math.PI/180,channelAnglesRad:Array.from({length:30},(_,i)=>(20+4*i)*Math.PI/180),radiusM:.868,finalWavelengthA:4.2,widthM:.03,heightM:.07,columns:3,rows:7,focusHorizontal:true,focusVertical:true,bankOffsetRad:0},
     detector:{...shared.detector,activeLengthM:.4},
     choppers:[],
     filters:{kind:'Beryllium (illustrative transmission)',radiusM:.534,widthM:.03,heightM:.07,transmission:{centerA:3.3,softnessA:.28,max:.9},status:'reference/illustrative'},

@@ -18,7 +18,7 @@ The automated suite covers existing coordinate, Bragg, TOF, Q, event-engine, geo
 - exact McStas mid-dimension ellipse construction and bounded deterministic 14-section tolerance examples;
 - stored detector-centre geometry, dataset classification and per-meV powder arrays.
 - monitor-registry header/size inspection and synthetic plus archived skewed-peak fits.
-- flat 70 × 30 mm analyser geometry and rotating per-channel wavelength selection;
+- flat 30 × 70 mm analyser geometry and rotating per-channel wavelength selection;
 - continuous wavelength rainbow endpoints and distinct intermediate hues;
 - editable source-frequency pulse spacing and flat-bank pulse acceptance.
 

@@ -33,7 +33,7 @@ test('flat analyser accepts central ray but loses the tested upper/lower rays',(
 test('filter rejection stops trajectory before analyser',()=>{const e=makeEvent(reference,{lambdaI:3,lambdaF:4.2,channel:15,filterEnabled:true,absorbAtFilter:true});assert.equal(e.detected,false);assert.equal(e.absorptionReason,'illustrative filter rejection');assert.equal(e.history.at(-1).state,'ABSORBED');close(distance(e.points.at(-1),e.filter),0)});
 test('all educational modes create physical event histories',()=>{const settings={lambdaI:3,lambdaF:4,channel:15,A3Rad:0,phiRad:0,freeAlphaRad:-Math.PI/3,focused:true};for(const [mode,count] of [['single',1],['multi',5],['pulse',60],['train',180],['channels',30],['analyser-scan',60],['focus',3],['free',7]]){const events=createModeEvents(current,mode,settings);assert.equal(events.length,count,mode);assert.ok(events.every(e=>e.segments.length>0&&e.finalTimeS>e.emissionS),mode)}const train=createModeEvents(current,'train',settings);close(train[60].emissionS-train[0].emissionS,1/current.source.frequencyHz)});
 test('editable source frequency sets the physical pulse-train spacing',()=>{const g=structuredClone(current);g.source.frequencyHz=25;const train=createModeEvents(g,'train',{lambdaI:3,lambdaF:4,channel:15,A3Rad:0,phiRad:0,focused:false});close(train[60].emissionS-train[0].emissionS,.04)});
-test('flat pulse keeps central rays on each 70 × 30 mm analyser plate',()=>{const events=createModeEvents(profiles.research,'pulse',{lambdaI:3,lambdaF:4.2,channel:15,A3Rad:0,phiRad:0,focused:false,filterEnabled:true});assert.equal(events.length,60);assert.ok(events.every(e=>e.absorptionReason!=='missed analyser height'&&e.absorptionReason!=='outside model mosaic acceptance'))});
+test('flat pulse keeps central rays on each 30 × 70 mm analyser plate',()=>{const events=createModeEvents(profiles.research,'pulse',{lambdaI:3,lambdaF:4.2,channel:15,A3Rad:0,phiRad:0,focused:false,filterEnabled:true});assert.equal(events.length,60);assert.ok(events.every(e=>e.absorptionReason!=='missed analyser height'&&e.absorptionReason!=='outside model mosaic acceptance'))});
 test('individual analyser mode selects distinct final wavelengths and physical Bragg paths',()=>{const events=createModeEvents(profiles.research,'analyser-scan',{lambdaI:3,lambdaF:4.2,channel:15,A3Rad:0,phiRad:0,focused:true,filterEnabled:true});assert.deepEqual([...new Set(events.map(e=>e.lambdaF))],[3.8,4.2,5]);for(let channel=0;channel<30;channel++){const pair=events.filter(e=>e.channel===channel);assert.equal(pair.length,2);assert.deepEqual(pair.map(e=>e.tube),[1,2]);assert.ok(pair.every(e=>e.detected),`channel ${channel+1}`);close(pair[0].braggAngle,braggAngle(pair[0].lambdaF,profiles.research.analyser.dSpacingA));assert.ok(pair[0].secondaryAD>0)}});
 test('imported JSON trajectory preserves positions, times, wavelengths and sample Q',()=>{
   const model=makeEvent(current,{lambdaI:3,lambdaF:4,channel:15});
@@ -67,8 +67,14 @@ test('research manuscript preset stays distinct from chopperless school geometry
   assert.equal(research.source.station,'ICONE HR');
   assert.equal(research.analyser.dSpacingA,3.355);
   assert.equal(research.analyser.finalWavelengthA,4.2);
-  assert.equal(research.analyser.widthM,.07);
-  assert.equal(research.analyser.heightM,.03);
+  assert.equal(research.analyser.widthM,.03);
+  assert.equal(research.analyser.heightM,.07);
+  assert.equal(research.analyser.columns,3);
+  assert.equal(research.analyser.rows,7);
+  assert.equal(current.analyser.widthM,.03);
+  assert.equal(current.analyser.heightM,.07);
+  assert.equal(profiles.reference.analyser.widthM,.03);
+  assert.equal(profiles.reference.analyser.heightM,.07);
   assert.equal(research.detector.activeLengthM,.56);
   assert.equal(current.analyser.dSpacingA,3.357);
   assert.equal(current.analyser.finalWavelengthA,4);

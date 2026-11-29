@@ -10,12 +10,12 @@ Source: FANTASTIC research-design values captured in the bundled profile and fig
 - Guide: starts 0.50 m from moderator, length 35 m, ends 1.50 m before sample; 37 m nominal axial distance. Its four walls use the McStas `dimensionsAt="mid"` ellipse with `linx=0.6114 m`, `liny=1.0463 m`, `loutx=1.6825 m`, `louty=1.9453 m` and 0.12×0.12 m maximum aperture.
 - PSC/AOC/BC: 2.00/2.05/19.00 m from moderator, openings 14 or 140° / 40° / 120°.
 - 30 analyser assemblies at nominal 4° separation and 0.868 m radius.
-- HOPG(002): manuscript `d=3.355 Å` and 30 arcmin mosaic. The active Explore geometry follows the project owner’s later 70×30 mm flat-plate specification. The original manuscript states 30×70 mm with 10 mm vertical segmentation; this unresolved orientation discrepancy is kept explicit rather than silently blended.
+- HOPG(002): manuscript `d=3.355 Å` and 30 arcmin mosaic. The active Explore geometry uses the requested 30 mm horizontal × 70 mm vertical flat-plate orientation, matching the manuscript’s 30×70 mm plate and 10 mm vertical segmentation. The optional focus grid is 3×7.
 - Filters: 0.534 m radius.
 - Detector: two tubes per channel, 38 mm diameter, 560 mm active length; the support transformation is not available as CAD.
 - The 120° mechanical arc, about 60° effective one-setting acceptance and +40° rail setting are distinct concepts.
 
-Where the manuscript supplies dimensions but no engineering transforms, the display is a dimensionally constrained conceptual mesh. It is not presented as CAD. The vertical-focusing chapter can expose a 7×3 illustrative segment grid while the standard instrument remains a single flat plate.
+Where the manuscript supplies dimensions but no engineering transforms, the display is a dimensionally constrained conceptual mesh. It is not presented as CAD. The vertical-focusing chapter can expose a 3×7 segment grid while the standard instrument remains a single flat plate.
 
 ## McStas School — full instrument
 
@@ -25,7 +25,7 @@ Source: the bundled McStas parameter snapshot. Optional archived run metadata ca
 - The imported school guide focal values are evaluated with the same analytic component convention rather than treating focal distances as openings.
 - 30 analyser channels at `offset + 4°k`, normally 0–116°.
 - Sample-to-analyser 0.858 m; `λf=4.0 Å`; HOPG `d=3.357 Å`.
-- `Monochromator_curved`: width 70 mm, height 30 mm, 11×11 subdivisions and 0.5 mm gap.
+- `Monochromator_curved` source parameters: width 70 mm, height 30 mm, 11×11 subdivisions and 0.5 mm gap. The app transposes the two aperture dimensions for its requested 30 mm horizontal × 70 mm vertical display; the source snapshot remains unchanged.
 - Sixty cylindrical `Monitor_nD` detector surfaces, two per channel, combined x width 38.1 mm and active length 558.8 mm.
 - The stored 0.500 m detector-arm separation gives the notebook central-ray path `0.500/sin(2A5)`, not a straight 0.500 m analyser-to-detector flight.
 - No PSC, BC, AOC, Be filter or collimator component is present in this model.

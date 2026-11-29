@@ -17,7 +17,7 @@
 - Paper chapter workspace with supplied figure registry and a live analytic time-distance/chopper widget.
 - Research Q–E planner with separate 0°/+40° central-ray loci, 3D elevation, selectable λf and linked paper reference.
 - Performance calculations remain in the tested scientific core and manuscript chapters. The standalone Performance tab was removed so the primary navigation centers the 3D Explore Instrument experience.
-- Bright high-contrast Explore scene with a 60-history representative pulse, flat 70×30 mm analyser bank, schematic support rails, wavelength-coloured detector flashes, and an animated per-channel HOPG wavelength-selection mode for 3.8/4.2/5.0 Å.
+- Bright high-contrast Explore scene with a 60-history representative pulse, flat 30×70 mm analyser bank, schematic support rails, wavelength-coloured detector flashes, and an animated per-channel HOPG wavelength-selection mode for 3.8/4.2/5.0 Å.
 - Source pulse laboratory with wavelength, emission time, speed, energy, absolute station arrivals, frame index and modulo-time comparison for HR/HF stations.
 - PSC/AOC/BC time–distance simulator with repeated phase gates, selectable cascade and accepted/rejected representative ray paths.
 - Exact analytic `Elliptic_guide_gravity` four-wall profile from imported focal parameters, longitudinal aperture inspector and 14-section seeded ±0.2 mm tolerance visualization.
