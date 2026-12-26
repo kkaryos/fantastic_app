@@ -45,7 +45,7 @@ Docker (from the repo root): `docker compose up -d --build`, `docker compose log
 - Q and energy: `ΔE = 81.8042(1/λᵢ² − 1/λ_f²)` meV, `speed = 3956.0346/λ` m/s. Sample Q uses the incident and sample-scattered directions only; the analyser-to-detector reflected direction is not used for Q.
 - The analyser selects `λ_f = 2d sin θ_B`. The research profile uses HOPG d = 3.355 Å and the school model uses 3.357 Å. Check which profile a test or feature uses before comparing numbers.
 - The 0.500 m detector parameter is arm separation, not flight length; the actual reflected path is computed from geometry.
-- The bundled school model has no filter and no chopper. Chapter 4 choppers and the Chapter 7 filter are illustrative overlays and do not gate the full-bank events.
+- The bundled school model has no filter and no chopper. The chopper (Chapter 3) and filter (Chapter 4) overlays are illustrative and do not gate the full-bank events; `app.js` still triggers them at the old chapter numbers, 4 and 7.
 - Analyser plates are imported as `analyser_width=70 mm`, `analyser_height=30 mm` and displayed transposed (30 mm horizontal × 70 mm vertical). Don't "fix" this apparent swap.
 - Imported CSV events are drawn as reconstructed nominal central rays, not individual tracks; only JSON trajectories animate their supplied points.
 - Imports are capped at 500 entries. Archive monitors are capped at 200,000 bins (`MAX_POINTS`).
