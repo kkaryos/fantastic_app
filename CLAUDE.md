@@ -51,7 +51,7 @@ Docker (from the repo root): `docker compose up -d --build`, `docker compose log
 - The bundled school model has no filter and no chopper. The chopper (Chapter 3) and filter (Chapter 4) overlays are illustrative and do not gate the full-bank events; `app.js` still triggers them at the old chapter numbers, 4 and 7.
 - Analyser plates are imported as `analyser_width=70 mm`, `analyser_height=30 mm` and displayed transposed (30 mm horizontal × 70 mm vertical). Don't "fix" this apparent swap.
 - Flat and curved analysers are both drawn from `src/physics/analyserShape.js`, never from the selected channel or tube. In curved mode `segmentY` is the distance along that curve, so rays hit the drawn surface; in flat mode it is still a vertical offset.
-- A3 and φ have no control in Explore instrument and stay at 0. Visitor-facing wording and the reasons for lost neutrons live in `src/ui/explain.js`.
+- A3 and φ have no control in Explore instrument and stay at 0. Visitor-facing text uses scientific terminology (incident/final wavelength, energy transfer, wavevector transfer, Bragg angle), not everyday paraphrases. Wording and the reasons for lost neutrons live in `src/ui/explain.js`.
 - Imported CSV events are drawn as reconstructed nominal central rays, not individual tracks; only JSON trajectories animate their supplied points.
 - Imports are capped at 500 entries. Archive monitors are capped at 200,000 bins (`MAX_POINTS`).
 - `npm run import:mcstas` rewrites `src/config/mcstasSnapshot.js` and it only recognizes the existing component naming pattern. Review `fantasticGeometry.js` when the instrument topology changes; the app does not silently infer absent components.

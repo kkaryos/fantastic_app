@@ -20,17 +20,17 @@ export function createJourney(event){
     const view=closeup?1:0;
     const stage={
       SOURCE:['guide','Pulse entering the guide',.18],
-      GUIDE:['guide','Neutrons travelling through the guide',2.4],
-      INCIDENT:['sample','Approaching the sample',.8],
-      SCATTERED:event.filter?['filter','Scattered neutron → filter',.8]:event.analyser?['analyser','Scattered neutron → analyser',.8]:['sample','Neutron scattering into open space',.8],
-      FILTER:['analyser','Through the filter → analyser',.8],
-      REFLECTED:['detector','Reflected neutron → detector',1]
+      GUIDE:['guide','Neutron transport in the guide',2.4],
+      INCIDENT:['sample','Neutrons incident on the sample',.8],
+      SCATTERED:event.filter?['filter','Scattered neutron → filter',.8]:event.analyser?['analyser','Scattered neutron → analyser',.8]:['sample','Scattering outside the analyser coverage',.8],
+      FILTER:['analyser','Filter transmission → analyser',.8],
+      REFLECTED:['detector','Bragg-reflected neutron → detector',1]
     }[state]||['sample','Neutron in flight',.8];
     const duration=Number.isFinite(sampleS)&&startS>=sampleS?3.2*(endS-startS)/secondaryS:stage[2];
     add(...stage.slice(0,2),startS,endS,duration,state==='INCIDENT'?0:view,view);
     const arrival=event.history?.find(h=>Math.abs(h.timeS-endS)<1e-10);
     const hold={
-      DETECTED:['detector','Detector hit · neutron recorded',.4],
+      DETECTED:['detector','Neutron detected',.4],
       ABSORBED:[stage[0],event.absorptionReason||'Neutron absorbed',.4]
     }[arrival?.state];
     if(hold)add(hold[0],hold[1],endS,endS,hold[2],view);

@@ -29,7 +29,7 @@ export function drawTriangle(el,q){
     const mx=(from[0]+to[0])/2,my=(from[1]+to[1])/2,right=mx>=centre[0],lower=my>centre[1]+4;
     el.append(svg('text',{x:mx+(right?9:-9),y:my+(lower?16:4),'text-anchor':right?'start':'end',fill:color,'font-size':13,'font-weight':700},label));
   };
-  arrow(o,a,'var(--plot-blue)','ki (before)','arrowKi');arrow(o,b,'var(--plot-selected)','kf (after)','arrowKf');arrow(b,a,'var(--plot-accent)','Q = ki − kf','arrowQ');
+  arrow(o,a,'var(--plot-blue)','ki','arrowKi');arrow(o,b,'var(--plot-selected)','kf','arrowKf');arrow(b,a,'var(--plot-accent)','Q = ki − kf','arrowQ');
   el.append(svg('text',{x:8,y:15,fill:'var(--plot-text)','font-size':11},`Scattering angle γ = ${(q.gamma*180/Math.PI).toFixed(1)}°`));
 }
 export function drawHistogram(el,events,mode='tof',g=null,emptyText='No neutrons detected yet'){
@@ -52,6 +52,6 @@ export function drawHistogram(el,events,mode='tof',g=null,emptyText='No neutrons
   const suffix=mode==='tof'?' ms':mode==='energy'?' meV':'';
   el.append(svg('text',{x:39,y:100,fill:'var(--plot-text)','font-size':10},`${lo.toFixed(mode==='channel'?0:1)}${suffix}`));
   el.append(svg('text',{x:350,y:100,'text-anchor':'end',fill:'var(--plot-text)','font-size':10},`${hi.toFixed(mode==='channel'?0:1)}${suffix}`));
-  el.append(svg('text',{x:39,y:14,fill:'var(--plot-text)','font-size':10},`Neutrons detected, by ${mode==='tof'?'arrival time':mode==='energy'?'energy change ΔE':'analyser channel'}`));
+  el.append(svg('text',{x:39,y:14,fill:'var(--plot-text)','font-size':10},`Counts versus ${mode==='tof'?'time of flight':mode==='energy'?'energy transfer ΔE':'analyser channel'}`));
 }
-export function drawTransmission(el,filter){clear(el);el.setAttribute('viewBox','0 0 360 100');if(!filter){el.append(svg('text',{x:12,y:47,fill:'var(--plot-text)','font-size':11},'This model has no filter'));return}const pts=[];for(let i=0;i<=60;i++){const l=1.5+i*4/60,t=filter.transmission.max/(1+Math.exp((filter.transmission.centerA-l)/filter.transmission.softnessA));pts.push([36+i*310/60,82-t*68])}el.append(svg('line',{x1:36,y1:82,x2:350,y2:82,stroke:'var(--plot-grid)'}));el.append(svg('path',{d:path(pts),fill:'none',stroke:'var(--plot-event)','stroke-width':2.5}));el.append(svg('text',{x:39,y:14,fill:'var(--plot-text)','font-size':10},`Share of neutrons let through (top of curve ${Math.round(filter.transmission.max*100)}%)`));el.append(svg('text',{x:36,y:98,fill:'var(--plot-text)','font-size':10},'1.5 Å'));el.append(svg('text',{x:350,y:98,'text-anchor':'end',fill:'var(--plot-text)','font-size':10},'5.5 Å'))}
+export function drawTransmission(el,filter){clear(el);el.setAttribute('viewBox','0 0 360 100');if(!filter){el.append(svg('text',{x:12,y:47,fill:'var(--plot-text)','font-size':11},'No filter in this model'));return}const pts=[];for(let i=0;i<=60;i++){const l=1.5+i*4/60,t=filter.transmission.max/(1+Math.exp((filter.transmission.centerA-l)/filter.transmission.softnessA));pts.push([36+i*310/60,82-t*68])}el.append(svg('line',{x1:36,y1:82,x2:350,y2:82,stroke:'var(--plot-grid)'}));el.append(svg('path',{d:path(pts),fill:'none',stroke:'var(--plot-event)','stroke-width':2.5}));el.append(svg('text',{x:39,y:14,fill:'var(--plot-text)','font-size':10},`Transmission (maximum ${Math.round(filter.transmission.max*100)}%)`));el.append(svg('text',{x:36,y:98,fill:'var(--plot-text)','font-size':10},'1.5 Å'));el.append(svg('text',{x:350,y:98,'text-anchor':'end',fill:'var(--plot-text)','font-size':10},'5.5 Å'))}

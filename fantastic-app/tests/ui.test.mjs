@@ -28,8 +28,8 @@ test('every neutron view has a plain name, a note and a full explanation of loss
     assert.ok(modeInfo[mode].name&&modeInfo[mode].note,mode);
     const list=events(mode),loss=lossSummary(list),lost=list.filter(e=>!e.detected);
     assert.equal(loss?.lost??0,lost.length,mode);
-    for(const e of lost)assert.notEqual(lossReason(e),'Did not reach a detector',e.absorptionReason);
-    if(loss){assert.ok(loss.reasons.length);assert.ok(!loss.reasons.join().match(/illustrative|mosaic|undefined|NaN/))}
+    for(const e of lost)assert.notEqual(lossReason(e),'Not detected',e.absorptionReason);
+    if(loss){assert.ok(loss.reasons.length);assert.ok(!loss.reasons.join().match(/illustrative|undefined|NaN/))}
   }
 });
 test('the advice for a too-short final wavelength is correct',()=>{

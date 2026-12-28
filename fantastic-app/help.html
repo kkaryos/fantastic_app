@@ -18,59 +18,60 @@
 <body class="light">
 <main class="help">
 <img class="brandmark" src="./src/assets/FANTASTIC_logo.png" alt="FANTASTIC logo">
-<h1>How to use FANTASTIC</h1>
-<p>FANTASTIC is a design for a neutron spectrometer. It shoots neutrons at a sample and studies how they come out again. From this, scientists learn how the atoms in the sample are arranged and how they move. This website is a virtual model of it. <a href="./index.html">Open the model</a>.</p>
+<h1>FANTASTIC user guide</h1>
+<p>FANTASTIC is a design for an indirect-geometry time-of-flight (TOF) neutron spectrometer. It measures the energy and momentum exchanged between neutrons and a sample, which characterise the structure and dynamics of the material. This website is a virtual model of the instrument. <a href="./index.html">Open the model</a>.</p>
 
-<h2>What happens to a neutron</h2>
+<h2>Neutron path through the instrument</h2>
 <ol>
-<li><strong>Source.</strong> Neutrons start in short pulses, 50 times per second.</li>
-<li><strong>Guide.</strong> A 35 m tube with mirror walls carries them to the sample.</li>
-<li><strong>Sample.</strong> A neutron hits the material, changes direction, and may lose or gain energy.</li>
-<li><strong>Filter.</strong> It stops unwanted neutrons with short wavelengths.</li>
-<li><strong>Analyser.</strong> A tilted graphite crystal reflects only one wavelength. So we know the neutron’s speed after the sample.</li>
-<li><strong>Detector.</strong> A tube records when the neutron arrives. From the arrival time we work out its speed before the sample.</li>
+<li><strong>Source.</strong> Emits polychromatic neutron pulses at a frequency of 50 Hz.</li>
+<li><strong>Guide.</strong> A 35 m elliptic supermirror guide transports the beam to the sample.</li>
+<li><strong>Sample.</strong> Scatters the neutron elastically, or inelastically with energy loss or gain.</li>
+<li><strong>Filter.</strong> Suppresses higher-order wavelengths.</li>
+<li><strong>Analyser.</strong> A graphite crystal selects the final wavelength by Bragg reflection, which fixes the final energy.</li>
+<li><strong>Detector.</strong> Records the arrival time, from which the initial energy is determined.</li>
 </ol>
-<p>Comparing the speed before and after gives the energy change. This is why the machine is called an <em>indirect-geometry time-of-flight spectrometer</em>.</p>
+<p>The final energy is fixed and the initial energy is obtained from the time of flight. This defines <em>indirect geometry</em>.</p>
 
-<h2>First things to try</h2>
+<h2>Suggested exercises</h2>
 <ol>
-<li>Press <strong>Pulse journey</strong> under the 3D view and follow one neutron from start to end.</li>
-<li>Drag the 3D view to turn it, and scroll to zoom. Hold <kbd>Shift</kbd> while dragging to move it.</li>
-<li>Click a part, such as a red analyser crystal, and read about it under <strong>Selected part</strong>.</li>
-<li>Move <strong>Final wavelength λf</strong> and watch the crystals tilt. Below 3.40 Å the neutrons miss the detectors, and a message explains why.</li>
-<li>Set <strong>What happens at the sample</strong> to “Neutron gains energy” and see the ball change colour.</li>
-<li>Press <strong>Reset to defaults</strong> to go back to the starting settings.</li>
+<li>Select <strong>Pulse journey</strong> below the 3D view to follow the pulse from the source to the detector.</li>
+<li>Drag to rotate the 3D view and scroll to zoom. Hold <kbd>Shift</kbd> while dragging to translate it.</li>
+<li>Select a component, such as an analyser crystal, to display its parameters under <strong>Selected component</strong>.</li>
+<li>Vary the <strong>final wavelength λf</strong> and observe the change in Bragg angle. Below 3.40 Å the reflected beam falls outside the detector active length.</li>
+<li>Set <strong>Scattering process</strong> to neutron energy gain and compare the wavelength before and after scattering.</li>
+<li>Select <strong>Reset to defaults</strong> to restore the research design.</li>
 </ol>
 
-<h2>Words and symbols</h2>
+<h2>Definitions and symbols</h2>
 <dl>
-<dt>Wavelength λ, in ångström (Å)</dt><dd>Neutrons also behave like waves. 1 Å is a tenth of a nanometre, about the size of an atom. A short wavelength means a fast neutron.</dd>
-<dt>λi and λf</dt><dd>The wavelength before the sample (initial) and after it (final).</dd>
-<dt>TOF (time of flight)</dt><dd>How long the neutron travels before it is detected. Slow neutrons arrive later.</dd>
-<dt>Energy change ΔE, in milli-electronvolt (meV)</dt><dd>Positive: the neutron gave energy to the sample. Negative: it took energy from it. Zero: elastic scattering.</dd>
-<dt>Momentum transfer Q, in Å⁻¹</dt><dd>How strong a kick the neutron gave the sample. A large Q looks at small distances between atoms.</dd>
-<dt>HOPG</dt><dd>Highly oriented pyrolytic graphite: graphite whose layers are almost perfectly parallel. The analyser crystals are made of it.</dd>
-<dt>Bragg reflection</dt><dd>A crystal reflects a wavelength only at the matching angle. Tilting the crystal therefore selects the wavelength.</dd>
-<dt>Channel</dt><dd>One filter, one analyser and two detector tubes. FANTASTIC has 30 channels, 4° apart.</dd>
-<dt>Chopper</dt><dd>A spinning disc with an opening that lets neutrons through only at certain times.</dd>
+<dt>Wavelength λ, in ångström (Å)</dt><dd>De Broglie wavelength of the neutron, λ = h/(mv). 1 Å = 0.1 nm, comparable to interatomic distances.</dd>
+<dt>λi and λf</dt><dd>Initial (incident) and final (scattered) wavelength.</dd>
+<dt>TOF (time of flight)</dt><dd>Flight time over a known path length, which determines the neutron velocity.</dd>
+<dt>Energy transfer ΔE, in millielectronvolt (meV)</dt><dd>ΔE = Ei − Ef. Positive: neutron energy loss. Negative: neutron energy gain. Zero: elastic scattering.</dd>
+<dt>Wavevector transfer Q, in Å⁻¹</dt><dd>Q = ki − kf; the momentum transfer is ħQ. It probes correlations on a length scale of about 2π/|Q|.</dd>
+<dt>HOPG</dt><dd>Highly oriented pyrolytic graphite, the analyser material. The (002) reflection has a lattice spacing d = 3.355 Å.</dd>
+<dt>Bragg’s law</dt><dd>λ = 2d sin θ in first order. The Bragg angle θ selects the reflected wavelength.</dd>
+<dt>Mosaic spread</dt><dd>Angular distribution of the crystallites in the analyser. It defines the range of accepted angles.</dd>
+<dt>Channel</dt><dd>One filter, one analyser and one pair of detector tubes. FANTASTIC has 30 channels at 4° intervals.</dd>
+<dt>Chopper</dt><dd>Rotating absorbing disc with a transmission window that defines pulse length or wavelength band.</dd>
 </dl>
 
 <h2>How it works</h2>
-<p>Six short steps explain the method. A slider then shows how the energy transfer changes the arrival time.</p>
+<p>This page explains the measurement principle in six steps. An interactive distance–time diagram shows how the energy transfer affects the time of flight.</p>
 <h2>Plan Q–E</h2>
-<p>This page shows what the instrument can measure. Each line belongs to one channel. Moving the whole analyser bank by 40° fills the gaps between the lines.</p>
+<p>This page shows the accessible (Q, ΔE) range. Each line is the kinematic locus of one analyser channel. A second setting with the bank offset by 40° extends the angular coverage.</p>
 
-<h2>Is this real data?</h2>
-<p>No. The sizes, paths and flight times follow the research design and real physics, but the neutrons on screen are examples. FANTASTIC is a design study.</p>
+<h2>Status of the displayed data</h2>
+<p>The displayed neutrons are calculated, not measured. Dimensions follow the research design; trajectories and flight times are computed from neutron kinematics. FANTASTIC is a design study.</p>
 
-<h2>Using your own events</h2>
-<p><strong>Import events</strong> reads a .json file with neutron paths, or a .csv file with detected neutrons. The file stays in your browser. A .csv file needs the columns <code>channel</code> (0 to 29) and <code>tof_s</code> (arrival time in seconds). <code>tube</code>, <code>lambda_i_A</code>, <code>lambda_f_A</code> and <code>events</code> are optional.</p>
+<h2>Importing event data</h2>
+<p><strong>Import events</strong> reads a .json file with neutron trajectories or a .csv file with detected events. The file is processed locally in the browser. A .csv file needs the columns <code>channel</code> (0 to 29) and <code>tof_s</code> (arrival time in seconds). <code>tube</code>, <code>lambda_i_A</code>, <code>lambda_f_A</code> and <code>events</code> are optional.</p>
 
-<h2>If something looks wrong</h2>
+<h2>Troubleshooting</h2>
 <ul>
 <li>The 3D view needs a recent Firefox, Chrome, Edge or Safari with graphics acceleration switched on.</li>
-<li>Lost in the 3D view? Press <strong>Reset view</strong>.</li>
-<li>No neutrons at the detectors? Read the message above the 3D view, or press <strong>Reset to defaults</strong>.</li>
+<li><strong>Reset view</strong> restores the initial camera position.</li>
+<li>If no neutrons are detected, the message above the 3D view states the cause. <strong>Reset to defaults</strong> restores the initial parameters.</li>
 </ul>
 </main>
 <script>if(new URLSearchParams(location.search).get('theme')==='dark')document.body.classList.remove('light')</script>

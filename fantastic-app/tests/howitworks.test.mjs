@@ -20,7 +20,7 @@ test('How it works: energy transfer changes only the flight before the sample',(
     const back=reconstruct(e.arrivalS,0,e.L1,e.LA,e.L2-e.LA,e.lambdaF);close(back.deltaE,e.deltaE);close(back.energyI,e.Ei);
     close(e.q**2,e.ki**2+e.kf**2-2*e.ki*e.kf*Math.cos(e.gamma));
   }
-  assert.match(describe(tofExample(4),elastic),/lost 4\.0 meV.*faster.*earlier/);assert.match(describe(tofExample(-2),elastic),/gained 2\.0 meV.*slower.*later/);assert.match(describe(elastic,elastic),/Elastic/);
+  assert.match(describe(tofExample(4),elastic),/loss of 4\.0 meV.*higher.*earlier/);assert.match(describe(tofExample(-2),elastic),/gain of 2\.0 meV.*lower.*later/);assert.match(describe(elastic,elastic),/Elastic/);
 });
 test('How it works: agrees with the 3D view for the same neutron',()=>{
   const event=makeEvent(g,{lambdaI:3,lambdaF:4.2,channel:15,focused:false}),e=tofExample(event.deltaE);
@@ -45,11 +45,11 @@ test('How it works: the tab opens, responds, stops its animation when left, and 
     const {initVirtualLab}=await import('../src/data/virtualLab.js');await initVirtualLab({onWorkspace:name=>opened.push(name)});
     const overlay=page.ids.workspaceOverlay,content=page.ids.workspaceContent;
     await page.tab('how').click();assert.equal(overlay.hidden,false);assert.ok(page.tab('how').classList.contains('active'));assert.equal(frames.size,1);
-    assert.equal(content.innerHTML.match(/<article class="howStep">/g).length,6);assert.equal(content.innerHTML.match(/Show the maths/g).length,6);assert.equal(content.innerHTML.match(/type="range"/g).length,1);
+    assert.equal(content.innerHTML.match(/<article class="howStep">/g).length,6);assert.equal(content.innerHTML.match(/Show equations/g).length,6);assert.equal(content.innerHTML.match(/type="range"/g).length,1);
     assert.match(content.innerHTML,/Illustration, not recorded data/);assert.ok(!/NaN|undefined/.test(content.innerHTML));
     const slider=content.querySelector('#howEnergy'),shown=name=>content.querySelector(`[data-out="${name}"]`).textContent;
     assert.equal(shown('Ef'),'4.64 meV');const elastic=shown('arrival');slider.value='4';slider.listeners.input();
-    assert.equal(shown('Ei'),'8.64 meV');assert.equal(shown('Ef'),'4.64 meV');assert.equal(shown('deltaE'),'+4.0 meV');assert.notEqual(shown('arrival'),elastic);assert.match(slider.attributes['aria-valuetext'],/loses energy/);assert.equal(frames.size,1);
+    assert.equal(shown('Ei'),'8.64 meV');assert.equal(shown('Ef'),'4.64 meV');assert.equal(shown('deltaE'),'+4.0 meV');assert.notEqual(shown('arrival'),elastic);assert.match(slider.attributes['aria-valuetext'],/energy loss/);assert.equal(frames.size,1);
     reduced=true;slider.listeners.input();assert.equal(frames.size,0,'no animation with reduced motion');reduced=false;slider.listeners.input();assert.equal(frames.size,1);
     await page.tab('logo').click();assert.equal(frames.size,0,'animation stops when leaving');assert.ok(!page.tab('how').classList.contains('active'));
     await page.tab('how').click();content.querySelector('[data-open-instrument]').listeners.click();
