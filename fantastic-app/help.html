@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help | FANTASTIC</title>
+<meta name="description" content="A short guide to the FANTASTIC virtual neutron spectrometer for students and visitors.">
+<link rel="icon" type="image/png" sizes="48x48" href="./src/assets/favicon-48.png">
+<link rel="stylesheet" href="./src/style.css">
+<style>
+.help{max-width:760px;margin:0 auto;padding:28px 20px 70px;font-size:16px;line-height:1.6}
+.help img{display:block;width:150px;height:auto;margin-bottom:14px}
+.help h1{font-size:32px;line-height:1.15;margin:0 0 10px}.help h2{font-size:21px;margin:34px 0 8px}
+.help dt{font-weight:700;margin-top:12px}.help dd{margin:0;color:var(--muted)}
+.help li{margin:6px 0}.help table{border-collapse:collapse;width:100%}.help td,.help th{border-bottom:1px solid var(--edge);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+.help a{color:var(--cyan)}.help kbd{border:1px solid var(--edge);border-radius:4px;padding:0 5px}
+</style>
+</head>
+<body class="light">
+<main class="help">
+<img class="brandmark" src="./src/assets/FANTASTIC_logo.png" alt="FANTASTIC logo">
+<h1>How to use FANTASTIC</h1>
+<p>FANTASTIC is a design for a neutron spectrometer. It shoots neutrons at a sample and studies how they come out again. From this, scientists learn how the atoms in the sample are arranged and how they move. This website is a virtual model of it. <a href="./index.html">Open the model</a>.</p>
+
+<h2>What happens to a neutron</h2>
+<ol>
+<li><strong>Source.</strong> Neutrons start in short pulses, 50 times per second.</li>
+<li><strong>Guide.</strong> A 35 m tube with mirror walls carries them to the sample.</li>
+<li><strong>Sample.</strong> A neutron hits the material, changes direction, and may lose or gain energy.</li>
+<li><strong>Filter.</strong> It stops unwanted neutrons with short wavelengths.</li>
+<li><strong>Analyser.</strong> A tilted graphite crystal reflects only one wavelength. So we know the neutron’s speed after the sample.</li>
+<li><strong>Detector.</strong> A tube records when the neutron arrives. From the arrival time we work out its speed before the sample.</li>
+</ol>
+<p>Comparing the speed before and after gives the energy change. This is why the machine is called an <em>indirect-geometry time-of-flight spectrometer</em>.</p>
+
+<h2>First things to try</h2>
+<ol>
+<li>Press <strong>Pulse journey</strong> under the 3D view and follow one neutron from start to end.</li>
+<li>Drag the 3D view to turn it, and scroll to zoom. Hold <kbd>Shift</kbd> while dragging to move it.</li>
+<li>Click a part, such as a red analyser crystal, and read about it under <strong>Selected part</strong>.</li>
+<li>Move <strong>Final wavelength λf</strong> and watch the crystals tilt. Below 3.40 Å the neutrons miss the detectors, and a message explains why.</li>
+<li>Set <strong>What happens at the sample</strong> to “Neutron gains energy” and see the ball change colour.</li>
+<li>Press <strong>Reset to defaults</strong> to go back to the starting settings.</li>
+</ol>
+
+<h2>Words and symbols</h2>
+<dl>
+<dt>Wavelength λ, in ångström (Å)</dt><dd>Neutrons also behave like waves. 1 Å is a tenth of a nanometre, about the size of an atom. A short wavelength means a fast neutron.</dd>
+<dt>λi and λf</dt><dd>The wavelength before the sample (initial) and after it (final).</dd>
+<dt>TOF (time of flight)</dt><dd>How long the neutron travels before it is detected. Slow neutrons arrive later.</dd>
+<dt>Energy change ΔE, in milli-electronvolt (meV)</dt><dd>Positive: the neutron gave energy to the sample. Negative: it took energy from it. Zero: elastic scattering.</dd>
+<dt>Momentum transfer Q, in Å⁻¹</dt><dd>How strong a kick the neutron gave the sample. A large Q looks at small distances between atoms.</dd>
+<dt>HOPG</dt><dd>Highly oriented pyrolytic graphite: graphite whose layers are almost perfectly parallel. The analyser crystals are made of it.</dd>
+<dt>Bragg reflection</dt><dd>A crystal reflects a wavelength only at the matching angle. Tilting the crystal therefore selects the wavelength.</dd>
+<dt>Channel</dt><dd>One filter, one analyser and two detector tubes. FANTASTIC has 30 channels, 4° apart.</dd>
+<dt>Chopper</dt><dd>A spinning disc with an opening that lets neutrons through only at certain times.</dd>
+</dl>
+
+<h2>Plan Q–E</h2>
+<p>This page shows what the instrument can measure. Each line belongs to one channel. Moving the whole analyser bank by 40° fills the gaps between the lines.</p>
+
+<h2>Is this real data?</h2>
+<p>No. The sizes, paths and flight times follow the research design and real physics, but the neutrons on screen are examples. FANTASTIC is a design study.</p>
+
+<h2>Using your own events</h2>
+<p><strong>Import events</strong> reads a .json file with neutron paths, or a .csv file with detected neutrons. The file stays in your browser. A .csv file needs the columns <code>channel</code> (0 to 29) and <code>tof_s</code> (arrival time in seconds). <code>tube</code>, <code>lambda_i_A</code>, <code>lambda_f_A</code> and <code>events</code> are optional.</p>
+
+<h2>If something looks wrong</h2>
+<ul>
+<li>The 3D view needs a recent Firefox, Chrome, Edge or Safari with graphics acceleration switched on.</li>
+<li>Lost in the 3D view? Press <strong>Reset view</strong>.</li>
+<li>No neutrons at the detectors? Read the message above the 3D view, or press <strong>Reset to defaults</strong>.</li>
+</ul>
+</main>
+<script>if(new URLSearchParams(location.search).get('theme')==='dark')document.body.classList.remove('light')</script>
+</body>
+</html>

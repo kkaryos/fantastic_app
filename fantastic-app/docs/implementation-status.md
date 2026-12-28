@@ -21,14 +21,16 @@
 - Source pulse laboratory with wavelength, emission time, speed, energy, absolute station arrivals, frame index and modulo-time comparison for HR/HF stations.
 - PSC/AOC/BC time–distance simulator with repeated phase gates, selectable cascade and accepted/rejected representative ray paths.
 - Exact analytic `Elliptic_guide_gravity` four-wall profile from imported focal parameters, longitudinal aperture inspector and 14-section seeded ±0.2 mm tolerance visualization.
-- Selectable conceptual cryostat, split-pair magnet and furnace cutaways for the research preset, with design specifications kept separate from unavailable engineering CAD.
+- Conceptual split-pair magnet around the sample in the research preset (cryostat and furnace meshes remain in the scene code without a selector), with design specifications kept separate from unavailable engineering CAD.
 - Browser-local run notes and named analysis snapshots; archived files remain read-only.
 - Provenance badges for paper, archive, saved histogram and representative-ray states.
 - Scientific provenance, format, preset, validation and developer documentation.
 
 ## Existing features preserved
 
-WebGL2 instrument rendering, 30 selectable analysers and 60 tubes, physical representative rays, continuous rainbow wavelength coding, editable source frequency, camera presets, rulers, Bragg and focusing demonstrations, a Q–E plot with an independent incident band, sample rotation/UB input, event import, and physics tests.
+WebGL2 instrument rendering, 30 selectable analysers and 60 tubes, physical representative rays, continuous rainbow wavelength coding, editable source frequency, camera presets, rulers, Bragg and focusing demonstrations, a Q–E plot with an independent incident band, event import, and physics tests.
+
+The usability clean-up removed the interface for sample rotation (A3), vertical angle φ, UB input and all geometry editing from Explore instrument. The underlying physics functions and tests remain.
 
 ## Remaining work
 

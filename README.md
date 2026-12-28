@@ -73,7 +73,7 @@ The static build is written to `fantastic-app/dist/`. Static hosting includes th
 
 ## What’s included
 
-- **Explore instrument:** inspect the spectrometer geometry, animate representative neutron paths, and change instrument parameters and camera views.
+- **Explore instrument:** inspect the spectrometer, animate example neutrons, change wavelengths, channel and camera view, and read why a neutron is lost. The Help link opens a student guide (`fantastic-app/help.html`).
 - **Experiments:** discover and replay stored detector data when local McStas archives are mounted.
 - **Plan Q–E:** explore nominal instrument coverage and channel kinematics.
 - **From paper to instrument:** explore instrument-design chapters, reference figures, and a live time–distance model.
@@ -98,6 +98,15 @@ fantastic-app/data/          Optional local archive data
 fantastic-app/assets/paper/  Manuscript reference figures
 fantastic-app/docs/          Deployment and scientific documentation
 fantastic-app/tests/         Node and browser checks
+```
+
+## Preview a new version beside the live one
+
+`compose.preview.yaml` is a standalone file with its own project name, image tag and port (`127.0.0.1:5174`). It reads the archive folder of the main checkout; set `FANTASTIC_DATA_DIR` if that is elsewhere.
+
+```sh
+docker compose -f compose.preview.yaml up -d --build
+docker compose -f compose.preview.yaml down
 ```
 
 ## License

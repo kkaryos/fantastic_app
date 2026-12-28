@@ -9,7 +9,7 @@ Run everything from the repository root. There are no npm dependencies and no in
 ```sh
 npm run dev            # dev server at http://127.0.0.1:5173 (static app + read-only /api)
 npm run build          # static build into fantastic-app/dist/
-npm run test           # full suite: tests/run.mjs imports the four test files in sequence
+npm run test           # full suite: tests/run.mjs imports the five test files in sequence
 npm run import:mcstas -- /abs/path/to/updated.instr   # regenerates src/config/mcstasSnapshot.js
 FANTASTIC_ARCHIVE_TESTS=1 npm test   # also runs archive integration cases (needs runs under fantastic-app/data/)
 ```
@@ -20,6 +20,7 @@ Running a single test file (the test files use `node:test` and can be run direct
 node fantastic-app/tests/physics.test.mjs
 node fantastic-app/tests/library.test.mjs
 node fantastic-app/tests/scene.test.mjs
+node fantastic-app/tests/ui.test.mjs
 node fantastic-app/tests/server.test.mjs    # skips itself when localhost sockets are not permitted
 ```
 
@@ -47,10 +48,15 @@ Docker (from the repo root): `docker compose up -d --build`, `docker compose log
 - The 0.500 m detector parameter is arm separation, not flight length; the actual reflected path is computed from geometry.
 - The bundled school model has no filter and no chopper. The chopper (Chapter 3) and filter (Chapter 4) overlays are illustrative and do not gate the full-bank events; `app.js` still triggers them at the old chapter numbers, 4 and 7.
 - Analyser plates are imported as `analyser_width=70 mm`, `analyser_height=30 mm` and displayed transposed (30 mm horizontal × 70 mm vertical). Don't "fix" this apparent swap.
+- A3 and φ have no control in Explore instrument and stay at 0. Visitor-facing wording and the reasons for lost neutrons live in `src/ui/explain.js`.
 - Imported CSV events are drawn as reconstructed nominal central rays, not individual tracks; only JSON trajectories animate their supplied points.
 - Imports are capped at 500 entries. Archive monitors are capped at 200,000 bins (`MAX_POINTS`).
 - `npm run import:mcstas` rewrites `src/config/mcstasSnapshot.js` and it only recognizes the existing component naming pattern. Review `fantasticGeometry.js` when the instrument topology changes; the app does not silently infer absent components.
 - The Docker container sets `HOST=0.0.0.0` through `compose.yaml` (the Dockerfile default is 127.0.0.1); the host port is loopback-bound at `127.0.0.1:5173`.
+
+## Never remove the Google verification file
+
+`fantastic-app/google6102f71e7ad3d18c.html` proves ownership of the site to Google Search Console. Google rechecks it, so never remove, rename or edit it. It must stay at the top level of the site and in the copy list of `scripts/build.mjs`; `tests/server.test.mjs` checks this.
 
 ## Data and generated files
 

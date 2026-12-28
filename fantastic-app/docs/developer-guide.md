@@ -21,6 +21,8 @@ The current read-only API includes `/api/runs`, `/api/datasets`, per-run `/geome
 
 The browser-only `Plan Q–E` and `Performance` workspaces use the typed research preset and analytic physics modules. They do not call the archive API and never transform their predictions into recorded counts.
 
+Keep visitor-facing wording in `src/ui/explain.js`. A setting that a neutron view ignores must be listed in `overriddenSettings`, and a new `absorptionReason` in the event engine needs a plain explanation there; the interface tests check both. `src/ui/labels.js` places the 3D labels so they do not overlap.
+
 Run notes and named view snapshots are stored in browser `localStorage`, keyed by the stable run ID. Deleting browser site data removes them; they never modify the source run directory.
 
 Do not add raw simulation outputs to the application cache. New derived exports belong in a future app-controlled export directory and must retain source identity, file size/mtime/hash and parser version.

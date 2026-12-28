@@ -50,10 +50,10 @@ export class WebGLScene{
     const show=id=>!hiddenIds.has(id),opacity=id=>(opacities[id]??1)*(focus==='journey'&&/^(filter|analyser|tube|slit)-/.test(id)&&Number(id.split('-')[1])!==selected ? .18 : focus==='bank'&&activeChannels&&/^(filter|analyser|tube|slit)-/.test(id)&&!activeChannels.has(Number(id.split('-')[1])) ? .3 : 1);
     const floor=light?rgba(.25,.38,.45,.32):rgba(.15,.22,.28,.45),graphite=light?rgba(.17,.24,.29,.92):rgba(.49,.55,.59,.75),tubeIdle=light?rgba(.22,.48,.78,.98):rgba(.16,.38,.68,.96);
     for(let x=-2;x<=2;x+=.5){G.line(V(x,g.visualization.backgroundFloorY,-38),V(x,g.visualization.backgroundFloorY,1.9),floor);G.line(V(-2,g.visualization.backgroundFloorY,x),V(2,g.visualization.backgroundFloorY,x),floor)}
-    if(show('source')){G.box(src,[V(1,0,0),V(0,1,0),V(0,0,1)],[g.source.widthM/2,g.source.heightM/2,g.visualization.sourceDepthM/2],[...cyan.slice(0,3),opacity('source')]);pick('source','Moderated pulsed source',src,'source',g.source.status||g.status)}
+    if(show('source')){G.box(src,[V(1,0,0),V(0,1,0),V(0,0,1)],[g.source.widthM/2,g.source.heightM/2,g.visualization.sourceDepthM/2],[...cyan.slice(0,3),opacity('source')]);pick('source','Neutron source',src,'source',g.source.status||g.status)}
     if(show('guide')){const segments=56,alpha=opacity('guide');for(let i=0;i<segments;i++){const z0=g.guide.lengthM*i/segments,z1=g.guide.lengthM*(i+1)/segments,a0=ellipticGuideAperture(g,z0),a1=ellipticGuideAperture(g,z1),w0=a0.widthM/2,h0=a0.heightM/2,w1=a1.widthM/2,h1=a1.heightM/2,Z0=bounds.entranceZ+z0,Z1=bounds.entranceZ+z1,c=rgba(.26,.62,.73,.16*alpha);G.quad(V(w0,-h0,Z0),V(w0,h0,Z0),V(w1,h1,Z1),V(w1,-h1,Z1),c);G.quad(V(-w0,h0,Z0),V(-w0,-h0,Z0),V(-w1,-h1,Z1),V(-w1,h1,Z1),c);G.quad(V(-w0,h0,Z0),V(w0,h0,Z0),V(w1,h1,Z1),V(-w1,h1,Z1),c);G.quad(V(w0,-h0,Z0),V(-w0,-h0,Z0),V(-w1,-h1,Z1),V(w1,-h1,Z1),c)}
     const sections=g.guide.sections||14;for(let i=0;i<=sections;i++){const z=g.guide.lengthM*i/sections,a=ellipticGuideAperture(g,z),w=a.widthM/2,h=a.heightM/2,Z=bounds.entranceZ+z,p=[V(-w,-h,Z),V(w,-h,Z),V(w,h,Z),V(-w,h,Z)];for(let j=0;j<4;j++)G.line(p[j],p[(j+1)%4],rgba(.31,.78,.84,((i===0||i===sections)?0.85:0.28)*alpha))}
-    pick('guide','Elliptic gravity guide',V(0,0,(bounds.entranceZ+bounds.exitZ)/2),'guide',g.guide.status||g.status)}
+    pick('guide','Neutron guide',V(0,0,(bounds.entranceZ+bounds.exitZ)/2),'guide',g.guide.status||g.status)}
     if(show('sample')){const sampleColor=[...gold.slice(0,3),opacity('sample')];if(g.sample.shape==='sphere')G.sphere(V(),g.sample.radiusM,sampleColor);
     else if(g.sample.shape==='cuboid'||g.sample.shape==='crystal')G.box(V(),[rotateY(V(1,0,0),g.sample.rotationYRad),V(0,1,0),rotateY(V(0,0,1),g.sample.rotationYRad)],[g.sample.radiusM,g.sample.heightM/2,g.sample.radiusM],sampleColor);
     else G.cylinder(V(0,-g.sample.heightM/2,0),V(0,g.sample.heightM/2,0),g.sample.radiusM,sampleColor,16);
@@ -65,11 +65,10 @@ export class WebGLScene{
       if(env.selected==='cryostat')G.cylinder(V(0,-.20,0),V(0,.20,0),.057,rgba(.55,.72,.80,alpha),18);
       if(env.selected==='furnace')G.cylinder(V(0,-.13,0),V(0,.13,0),.068,rgba(.73,.43,.25,alpha),18);
       for(let i=0;i<3;i++)G.box(V(0,-.045-i*.018,0),[V(1,0,0),V(0,1,0),V(0,0,1)],[.072-i*.008,.007,.052-i*.006],rgba(.31,.37,.43,.55));
-      pick('sample-environment',`${env.selected[0].toUpperCase()+env.selected.slice(1)} sample environment`,V(0,.105,0),'sampleEnvironment',env.status)
+      pick('sample-environment',`${env.selected[0].toUpperCase()+env.selected.slice(1)} around the sample`,V(0,.105,0),'sampleEnvironment',env.status)
     }
-    if(toggles.crystalAxes){for(const [v,c] of [[V(1,0,0),rgba(1,.60,.40,1)],[V(0,1,0),rgba(.57,1,.56,1)],[V(0,0,1),rgba(.67,.65,1,1)]])G.line(V(),scale(rotateY(v,g.sample.rotationYRad),.11),c)}
     if(toggles.axes){const len=focus==='full'?1.5:.4;for(const [v,c] of [[V(1,0,0),rgba(1,.26,.33,1)],[V(0,1,0),rgba(.25,1,.47,1)],[V(0,0,1),rgba(.28,.51,1,1)]]){G.line(V(),scale(v,len),c);G.line(V(),scale(v,-len*.55),[...c.slice(0,3),.55]);G.cylinder(scale(v,len*.89),scale(v,len),len*.028,c,5);G.cylinder(scale(v,-len*.44),scale(v,-len*.55),len*.02,[...c.slice(0,3),.65],5)}}
-    if(toggles.choppers){for(const ch of (g.choppers?.length?g.choppers:teachingChoppers)){const z=src.z+ch.sourceDistanceM;pick(ch.id,`${ch.id} ${ch.role||'teaching chopper'}`,V(0,0,z),'chopper',ch.status||g.status)}}
+    if(toggles.choppers){for(const ch of (g.choppers?.length?g.choppers:teachingChoppers)){const z=src.z+ch.sourceDistanceM;pick(ch.id,`Chopper ${ch.id}`,V(0,0,z),'chopper',ch.status||g.status)}}
     for(let k=0;k<g.analyser.count;k++){
       const lambdaSelected=channelWavelengths[k]??g.analyser.finalWavelengthA,bragg=braggAngle(lambdaSelected,g.analyser.dSpacingA),a=analyserPosition(g,k),r=radial(g,k),t=tangential(g,k),det=detectorGeometry(g,k,bragg),highlight=k===selected;
       if(g.filters&&toggles.filters&&show(`filter-${k}`)){const f=filterPosition(g,k);G.box(f,[t,V(0,1,0),r],[g.filters.widthM/2,g.filters.heightM/2,.002],highlight?rgba(.18,.88,.32,.96*opacity(`filter-${k}`)):rgba(.10,.62,.22,.82*opacity(`filter-${k}`)));pick(`filter-${k}`,`Filter ${k+1}`,f,'filter',g.filters.status)}
@@ -80,10 +79,10 @@ export class WebGLScene{
           else if(segmentsVisible)for(let i=0;i<ncol;i++)for(let j=0;j<nrow;j++){const center=add(a,add(scale(t,(i-(ncol-1)/2)*cellW),V(0,(j-(nrow-1)/2)*cellH,0))),segmentNormal=normalForPath(V(),center,target),segmentV=unit(cross(segmentNormal,t));G.box(center,[t,segmentV,segmentNormal],[cellW*.45,cellH*.45,g.visualization.segmentThicknessM],[...analyserRed.slice(0,3),opacity(`analyser-${k}`)])}
           else{const vertical=unit(cross(normal,t));G.box(a,[t,vertical,normal],[g.analyser.widthM/2,g.analyser.heightM/2,g.visualization.analyserPlateThicknessM],[...analyserRed.slice(0,3),opacity(`analyser-${k}`)])}
         }
-        pick(`analyser-${k}`,`HOPG analyser ${k+1} · λf ${lambdaSelected.toFixed(1)} Å`,a,'analyser',g.status)
+        pick(`analyser-${k}`,`Analyser ${k+1}`,a,'analyser',g.status)
       }
       if(toggles.detectors){for(let tube=0;tube<2;tube++){const id=`tube-${k}-${tube+1}`;if(!show(id))continue;const level=detectorIntensities?.get(id)??0,c=level>0?rgba(.16+.27*level,.40+.38*level,.72+.24*level,.98*opacity(id)):highlight?rgba(.34,.62,.90,opacity(id)):[...tubeIdle.slice(0,3),opacity(id)],p=det.tubeCenters[tube],axis=det.axis,L=g.detector.activeLengthM/2;G.cylinder(add(p,scale(axis,-L)),add(p,scale(axis,L)),g.detector.pairCombinedWidthM/4,c,10);pick(id,`Detector tube ${tube+1}, channel ${k+1}`,p,'detector',g.status)}}
-      if(g.collimation&&toggles.collimators&&show(`slit-${k}`)){const inner=g.collimation.innerRadiusM??g.analyser.radiusM*.65,p=scale(unit(a),inner),w=g.collimation.innerOpeningM??g.collimation.widthM??.025,h=g.collimation.heightM??.07;G.box(p,[t,r,V(0,1,0)],[w/2,h/2,g.visualization.collimatorThicknessM],rgba(.67,.72,.78,.32*opacity(`slit-${k}`)));pick(`slit-${k}`,`Radial collimator channel ${k+1}`,p,'collimator',g.collimation.status)}
+      if(g.collimation&&toggles.collimators&&show(`slit-${k}`)){const inner=g.collimation.innerRadiusM??g.analyser.radiusM*.65,p=scale(unit(a),inner),w=g.collimation.innerOpeningM??g.collimation.widthM??.025,h=g.collimation.heightM??.07;G.box(p,[t,r,V(0,1,0)],[w/2,h/2,g.visualization.collimatorThicknessM],rgba(.67,.72,.78,.32*opacity(`slit-${k}`)));pick(`slit-${k}`,`Collimator, channel ${k+1}`,p,'collimator',g.collimation.status)}
     }
     if(toggles.supports){
       G.cylinder(V(0,-g.visualization.supportHeightM,0),V(0,-g.sample.heightM/2,0),g.visualization.supportRadiusM,rgba(.24,.32,.37,.84),12);
@@ -96,17 +95,16 @@ export class WebGLScene{
     }
     this.staticGeom=G;this.dirty=false
   }
-  dynamic(events,timeS,toggles,selected,g,animationMode='single',focused=true,selectedEventId=null,activeEventIds=null,externalParticles=false,hiddenIds=new Set(),opacities={}){const visibleEvents=activeEventIds?events.filter(e=>activeEventIds.includes(e.id)):events;const G=new Geometry(),allWavelengths=events.flatMap(e=>[e.lambdaI,e.lambdaF]).filter(Number.isFinite),colorBand=[Math.min(g.source.bandA[0],...allWavelengths),Math.max(g.source.bandA[1],...allWavelengths)];if(toggles.choppers){const src=sourcePosition(g);for(const ch of (g.choppers?.length?g.choppers:teachingChoppers)){const z=src.z+ch.sourceDistanceM,phase=2*Math.PI*ch.frequencyHz*timeS+ch.phaseDeg*Math.PI/180,opening=ch.openingDeg*Math.PI/180,n=36;for(let j=0;j<n;j++){const a=phase+opening/2+(2*Math.PI-opening)*j/n,b=phase+opening/2+(2*Math.PI-opening)*(j+1)/n;G.quad(V(.06*Math.cos(a),.06*Math.sin(a),z),V(ch.radiusM*Math.cos(a),ch.radiusM*Math.sin(a),z),V(ch.radiusM*Math.cos(b),ch.radiusM*Math.sin(b),z),V(.06*Math.cos(b),.06*Math.sin(b),z),rgba(.30,.43,.54,.82))}}}
+  dynamic(events,timeS,toggles,selected,g,animationMode='single',focused=true,selectedEventId=null,activeEventIds=null,externalParticles=false,hiddenIds=new Set(),opacities={}){const visibleEvents=activeEventIds?events.filter(e=>activeEventIds.includes(e.id)):events;const G=new Geometry(),allWavelengths=events.flatMap(e=>[e.lambdaI,e.lambdaF]).filter(Number.isFinite),colorBand=[Math.min(g.source.bandA[0],...allWavelengths),Math.max(g.source.bandA[1],...allWavelengths)];if(toggles.choppers){const src=sourcePosition(g);for(const ch of (g.choppers?.length?g.choppers:teachingChoppers)){if(hiddenIds.has(ch.id))continue;const z=src.z+ch.sourceDistanceM,phase=2*Math.PI*ch.frequencyHz*timeS+ch.phaseDeg*Math.PI/180,opening=ch.openingDeg*Math.PI/180,n=36;for(let j=0;j<n;j++){const a=phase+opening/2+(2*Math.PI-opening)*j/n,b=phase+opening/2+(2*Math.PI-opening)*(j+1)/n;G.quad(V(.06*Math.cos(a),.06*Math.sin(a),z),V(ch.radiusM*Math.cos(a),ch.radiusM*Math.sin(a),z),V(ch.radiusM*Math.cos(b),ch.radiusM*Math.sin(b),z),V(.06*Math.cos(b),.06*Math.sin(b),z),rgba(.30,.43,.54,.82*(opacities[ch.id]??1)))}}}
     if(animationMode==='analyser-scan'&&toggles.analysers){
       const representative=new Map();for(const e of events)if(e.channel>=0&&!representative.has(e.channel))representative.set(e.channel,e);
       const first=events[0],sampleTime=first?.history?.find(h=>h.state==='SAMPLE')?.timeS??timeS,progress=Math.max(0,Math.min(1,(timeS-(sampleTime-.00028))/.00024)),ease=progress*progress*(3-2*progress);
-      for(let k=0;k<g.analyser.count;k++){const e=representative.get(k),targetLambda=e?.lambdaF??g.analyser.finalWavelengthA,lambda=g.analyser.finalWavelengthA+(targetLambda-g.analyser.finalWavelengthA)*ease,bragg=braggAngle(lambda,g.analyser.dSpacingA),a=analyserPosition(g,k),t=tangential(g,k),det=detectorGeometry(g,k,bragg),target=det.centralRayHit,normal=normalForPath(V(),a,target),ncol=g.analyser.columns,nrow=g.analyser.rows,cellW=g.analyser.widthM/ncol,cellH=g.analyser.heightM/nrow,col=rgba(.9,.08,.1,1);if(!focused){const vertical=unit(cross(normal,t));G.box(a,[t,vertical,normal],[g.analyser.widthM/2,g.analyser.heightM/2,g.visualization.analyserPlateThicknessM],[col[0],col[1],col[2],k===selected?1:.86])}else for(let i=0;i<ncol;i++)for(let j=0;j<nrow;j++){const center=add(a,add(scale(t,(i-(ncol-1)/2)*cellW),V(0,(j-(nrow-1)/2)*cellH,0))),segmentNormal=normalForPath(V(),center,target),vertical=unit(cross(segmentNormal,t));G.box(center,[t,vertical,segmentNormal],[cellW*.45,cellH*.45,g.visualization.segmentThicknessM],[col[0],col[1],col[2],k===selected?1:.86])}}
+      for(let k=0;k<g.analyser.count;k++){if(hiddenIds.has(`analyser-${k}`))continue;const alpha=opacities[`analyser-${k}`]??1,e=representative.get(k),targetLambda=e?.lambdaF??g.analyser.finalWavelengthA,lambda=g.analyser.finalWavelengthA+(targetLambda-g.analyser.finalWavelengthA)*ease,bragg=braggAngle(lambda,g.analyser.dSpacingA),a=analyserPosition(g,k),t=tangential(g,k),det=detectorGeometry(g,k,bragg),target=det.centralRayHit,normal=normalForPath(V(),a,target),ncol=g.analyser.columns,nrow=g.analyser.rows,cellW=g.analyser.widthM/ncol,cellH=g.analyser.heightM/nrow,col=rgba(.9,.08,.1,1);if(!focused){const vertical=unit(cross(normal,t));G.box(a,[t,vertical,normal],[g.analyser.widthM/2,g.analyser.heightM/2,g.visualization.analyserPlateThicknessM],[col[0],col[1],col[2],(k===selected?1:.86)*alpha])}else for(let i=0;i<ncol;i++)for(let j=0;j<nrow;j++){const center=add(a,add(scale(t,(i-(ncol-1)/2)*cellW),V(0,(j-(nrow-1)/2)*cellH,0))),segmentNormal=normalForPath(V(),center,target),vertical=unit(cross(segmentNormal,t));G.box(center,[t,vertical,segmentNormal],[cellW*.45,cellH*.45,g.visualization.segmentThicknessM],[col[0],col[1],col[2],(k===selected?1:.86)*alpha])}}
     }
     if(toggles.paths){for(const e of visibleEvents){const alpha=e.channel===selected?1:.70;for(const s of e.segments){if(animationMode==='bank'&&['SOURCE','GUIDE','INCIDENT'].includes(s.state))continue;const col=wavelengthColor(s.lambdaA,colorBand);G.line(s.start,s.end,[col[0],col[1],col[2],alpha])}}}
     const e0=events.find(x=>x.channel===selected)||events[0];
     if(e0?.scatteredDirection&&toggles.scatteringVectors){G.line(V(),V(0,0,.24),rgba(.44,.67,1,1));G.line(V(),scale(e0.scatteredDirection,.24),rgba(.98,.75,.41,1))}
     if(e0?.scatteredDirection&&toggles.horizontalAngles){const dir=e0.scatteredDirection,alpha=Math.atan2(dir.x,dir.z);G.arc(V(),.20,V(0,0,1),V(1,0,0),0,alpha,rgba(.96,.71,.36,.86),22);if(g.analyser.count>1){const adjacent=selected<g.analyser.count-1?selected+1:selected-1,a0=channelAngle(g,selected),a1=channelAngle(g,adjacent);G.arc(V(),.31,V(0,0,1),V(1,0,0),a0,a1,rgba(.54,.79,.90,.84),8)}}
-    if(e0?.scatteredDirection&&toggles.verticalAngles){const dir=e0.scatteredDirection,phi=Math.asin(dir.y),horizontal=V(dir.x,0,dir.z);if(Math.abs(phi)>1e-5&&distance(horizontal,V())>1e-7)G.arc(V(),.15,unit(horizontal),V(0,1,0),0,phi,rgba(.55,.9,.72,.9),14)}
     const highlightedChannels=new Set();
     for(const e of visibleEvents){
       if(timeS<e.emissionS||timeS>e.finalTimeS+.0012)continue;
@@ -157,6 +155,16 @@ export class WebGLScene{
       }
     }
     return G}
+  choppersInFrame(g,camera){
+    const source=sourcePosition(g);
+    return (g.choppers?.length?g.choppers:teachingChoppers).some(ch=>{
+      const center=V(0,0,source.z+ch.sourceDistanceM),p=camera.project(center,this.cssWidth,this.cssHeight);
+      if(!p)return false;
+      const edge=camera.project(add(center,V(ch.radiusM,ch.radiusM,0)),this.cssWidth,this.cssHeight);
+      const radius=edge?Math.hypot(edge.x-p.x,edge.y-p.y):0;
+      return p.x+radius>=0&&p.y+radius>=0&&p.x-radius<=this.cssWidth&&p.y-radius<=this.cssHeight;
+    });
+  }
   uploadAndDraw(array,mode,count,matrix,pointSize,pointMode=1){if(!count)return;const gl=this.gl;gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(array),gl.DYNAMIC_DRAW);gl.uniformMatrix4fv(this.uniform,false,matrix);gl.uniform1f(this.pointUniform,pointSize);gl.uniform1i(this.modeUniform,mode===gl.POINTS?pointMode:0);gl.drawArrays(mode,0,count)}
   drawStatic(matrix){
     const gl=this.gl;
@@ -188,13 +196,7 @@ export class WebGLScene{
     const channelWavelengths=Array(g.analyser.count).fill(bankLambda);
     if(keepRecordedPerChannel)for(const e of events)if(e.channel>=0&&Number.isFinite(e.lambdaF))channelWavelengths[e.channel]=e.lambdaF;
     const m=camera.matrix(this.cssWidth/this.cssHeight);
-    const source=sourcePosition(g),choppersVisible=toggles.choppers&&(g.choppers?.length?g.choppers:teachingChoppers).some(ch=>{
-      const center=V(0,0,source.z+ch.sourceDistanceM),p=camera.project(center,this.cssWidth,this.cssHeight);
-      if(!p)return false;
-      const edge=camera.project(add(center,V(ch.radiusM,ch.radiusM,0)),this.cssWidth,this.cssHeight);
-      const radius=edge?Math.hypot(edge.x-p.x,edge.y-p.y):0;
-      return p.x+radius>=0&&p.y+radius>=0&&p.x-radius<=this.cssWidth&&p.y-radius<=this.cssHeight;
-    });
+    const choppersVisible=toggles.choppers&&this.choppersInFrame(g,camera);
     const movingHardware=animationMode==='analyser-scan'||choppersVisible;
     const hits=events.filter(e=>e.detected&&e.finalTimeS<=timeS&&timeS<=e.finalTimeS+.0012&&(!activeEventIds||activeEventIds.includes(e.id))).map(e=>e.id).join(',');
     const stamp=[this.canvas.width,this.canvas.height,light,focus,selected,selectedTube,selectedEventId,animationMode,activeEventIds?.join(','),hits,externalParticles,choppersVisible,ballSize,externalParticles?(movingHardware?timeS:0):timeS].join('|');

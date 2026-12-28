@@ -22,6 +22,10 @@ The automated suite covers existing coordinate, Bragg, TOF, Q, event-engine, geo
 - continuous wavelength rainbow endpoints and distinct intermediate hues;
 - editable source-frequency pulse spacing and flat-bank pulse acceptance.
 
-Latest public-repository verification: **50 tests, 40 passed, 0 failed, 10 skipped**. The skipped cases require archived run files, which are not included in the repository; enable them with `FANTASTIC_ARCHIVE_TESTS=1` after adding compatible data under `fantastic-app/data/`. `npm run build` completed successfully without archive data.
+- unchanged default detector hits, ΔE and |Q| for all nine neutron views;
+- removed controls, plain loss explanations, disabled settings and non-overlapping 3D labels;
+- the help page and the Google verification file as served over HTTP.
+
+Latest verification: **59 tests, 49 passed, 0 failed, 10 skipped**. The skipped cases require archived run files, which are not included in the repository; enable them with `FANTASTIC_ARCHIVE_TESTS=1` after adding compatible data under `fantastic-app/data/`. `npm run build` completed successfully without archive data.
 
 Browser rendering still requires a normal Firefox or Chromium session. The sandbox can prohibit local socket binding, in which case the existing server smoke test is reported as skipped.

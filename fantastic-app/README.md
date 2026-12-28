@@ -45,10 +45,10 @@ The physics and scene tests run with Node's built-in test library. The server sm
 ## Controls
 
 - The **Pulse journey** preset shows travel across the guide, then holds a close view of the secondary flight. Stage buttons replay Guide, Sample, Filter, Analyser or Detector for the inspected neutron. The ball-size slider adjusts the screen diameter from 5 to 25 px (default 25 px, with a white outline on the inspected ball). Drag or scroll to take camera control while keeping staged slow motion. Nine camera presets include Pulse journey, full, top, side, front, secondary, analyser, detector and neutron follow views.
-- Select a chapter or component. The inspector shows coordinates and dimensions. **Measure** lets you select two visible components and reads ΔX, ΔY, ΔZ and their 3D distance.
+- Select a chapter or component. The inspector shows coordinates and dimensions. **Measure** lets you select two visible components; the distance appears over the 3D view and its three parts in the inspector.
 - Use the instrument-layer switches to show or hide categories. The inspector can also hide or fade a selected component.
-- Change analyser channel, incident/final wavelength, source repetition frequency, sample rotation, vertical elevation, sample shape, dimensions, analyser radius, detector arm and bank offset. These are editable demonstration scenarios; reselect a profile to restore its defaults.
-- In **Adjust geometry**, set a reconstruction-only effective `L₁` and pulse `t₀` offset. The default uses the 37 m axial path and zero extra offset. These calibration controls update reconstructed energy while leaving each drawn trajectory and its physical segment times intact.
+- **Settings** changes the analyser channel, detector tube, incoming and final wavelength, energy change at the sample, analyser shape, source frequency, free direction and length unit. A setting that the chosen neutron view ignores is switched off and says why. **Reset to defaults** restores the research design; the camera and playback speed stay as they are.
+- When neutrons do not reach a detector, a message above the 3D view gives the number and the reason. The wording lives in `src/ui/explain.js`. The sample rotation (A3) and vertical angle (φ) have no control in Explore instrument and stay at 0; the geometry is fixed to the profile. The physics functions for rotation, UB matrices, bank offset and TOF corrections remain in `src/physics/` with their tests.
 - The bottom controls pause, step, restart and scrub the animation. A second Play/Pause button sits beside the illustration, including on narrow screens. Beside the illustration, a logarithmic speed slider, precise numeric entry and quick presets cover 0.001× to 2×; the selected speed is remembered in this browser. The new minimum is 50 times slower than the previous 0.05× limit. The pulse starts at 0.25× so its travel through the guide is easier to follow. Pulse journey allocates time to guide travel and uses one continuous physical time scale from the sample through the filter and analyser to the detector. Only the final detector hit or absorption briefly holds; its progress slider and step buttons use presentation time. Other views use uniform physical time. The clock always displays physical event time, and each ball retains its real path and wavelength-dependent velocity relationship. In Pulse journey, the selected history determines the loop; choose another neutron in the inspector to follow its complete journey. In All channels, the loop continues through every channel and both tubes, with illustrative emission offsets separating the waves. All channels uses the selected final wavelength, so equally colored outgoing balls have equal wavelengths. Its channel numbers identify their destinations. Animation work is suspended when the instrument leaves the viewport, another workspace is open, or the browser tab is hidden. Tablet and phone layouts wrap the controls and keep the instrument within the screen width.
 - The Q–E plot has independent incident-wavelength minimum and maximum inputs and shows **nominal kinematic coverage** without mechanical shadowing or full acceptance modelling. Its event dots and histogram come from synthetic demonstration events or imported data; they are not measured S(Q,ω) intensity. A continuous violet-to-red rainbow maps shorter/faster to longer/slower wavelengths in rays, particles and analyser selection.
 
@@ -66,9 +66,9 @@ Q = k_i − k_f
 ΔE = 81.8042(1/λ_i² − 1/λ_f²) meV
 ```
 
-The analyser-to-detector reflected direction is **not** used to calculate sample Q. The crystal analyser selects `λ_f = 2d sin θ_B`. The manuscript research profile uses HOPG(002) `d = 3.355 Å`; the checked-in school model uses `d = 3.357 Å`. The event engine records an emission time and sums `distance/speed` for every actual straight segment; `speed = 3956.0346/λ` m/s. It then reconstructs incident energy by subtracting the pulse reference and broken secondary flight time from detector arrival time. The optional pulse-reference and effective-`L₁` corrections are applied during reconstruction, not to the visual neutron speed.
+The analyser-to-detector reflected direction is **not** used to calculate sample Q. The crystal analyser selects `λ_f = 2d sin θ_B`. The manuscript research profile uses HOPG(002) `d = 3.355 Å`; the checked-in school model uses `d = 3.357 Å`. The event engine records an emission time and sums `distance/speed` for every actual straight segment; `speed = 3956.0346/λ` m/s. It then reconstructs incident energy by subtracting the pulse reference and broken secondary flight time from detector arrival time. The profile's pulse-reference and effective-`L₁` values (zero and the nominal length) are applied during reconstruction, not to the visual neutron speed.
 
-The optional UB input takes nine row-major values. Select whether the supplied matrix contains `2π`; the application applies it before solving for H, K, L. No UB is present in the checked-in project, so H, K, L stay hidden until one is entered. A3 rotates the sample crystal frame about Y while laboratory analyser positions stay fixed.
+Sample rotation about Y and UB-matrix conversion to H, K, L are available as tested functions in `src/physics/scattering.js` (`crystalQ`, `hklFromUB`). The interface does not expose them.
 
 ## Geometry provenance
 
@@ -90,7 +90,7 @@ The optional UB input takes nine row-major values. Select whether the supplied m
 | Analyser mosaic | 30 arcmin | 30 arcmin | manuscript / school model |
 | Detector arm dimension | nominal 0.500 m | 0.500 m vertical arm separation | manuscript / school model |
 | Tube active length | 0.560 m | 0.5588 m | manuscript / school model |
-| Sample radius / height | editable 10 / 20 mm default | 10 / 20 mm default | proposed / school model |
+| Sample radius / height | 10 / 20 mm | 10 / 20 mm default | proposed / school model |
 | Filter | radius 0.534 m, Be/HOPG options | absent | manuscript / absent school model |
 | Choppers | PSC 2.00 m, AOC 2.05 m, BC 19.00 m | absent | manuscript / absent school model |
 | Collimator | radial 0.300–0.800 m plus conceptual detector blades | absent | manuscript / absent school model |
@@ -148,9 +148,10 @@ In restricted workspaces that prohibit listening on localhost, the server smoke 
 src/config/          geometry profiles and imported McStas snapshot
 src/physics/         vectors, Bragg reflection, scattering, TOF, event engine
 src/scene/           WebGL2 instrument geometry and camera
-src/ui/              SVG Q–E, TOF, filter and vector plots
+src/ui/              SVG plots, plain-language explanations, 3D label placement
+help.html            student help page opened by the Help link
 src/data/            imports plus virtual-experiment and Q–E workspaces
 backend/             read-only archive catalog, parsers, replay and powder reduction
 scripts/             local HTTP server, static build, McStas import
-tests/               physics, scene, server and browser checks
+tests/               physics, scene, interface, server and browser checks
 ```
