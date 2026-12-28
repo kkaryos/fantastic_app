@@ -1,6 +1,7 @@
 import {profiles} from '../config/fantasticGeometry.js';
 import {degrees} from '../physics/geometry.js';
 import {nominalCoverage,coveragePoint} from '../physics/coverage.js';
+import {renderHowItWorks,stopHowItWorks} from '../ui/howItWorks.js';
 import {chopperOpenAt} from '../physics/performance.js';
 
 const $=id=>document.getElementById(id);
@@ -143,7 +144,8 @@ function wireCoverage(){const update=()=>{const c=coverageState;c.lambdaMinA=Num
 export async function initVirtualLab({onWorkspace}={}){
   const overlay=$('workspaceOverlay');
   document.querySelectorAll('[data-workspace]').forEach(button=>button.addEventListener('click',async()=>{
-    document.querySelectorAll('[data-workspace]').forEach(x=>x.classList.toggle('active',x===button));const name=button.dataset.workspace;overlay.hidden=name==='instrument';overlay.scrollTop=0;onWorkspace?.(name);
+    document.querySelectorAll('[data-workspace]').forEach(x=>x.classList.toggle('active',x===button));const name=button.dataset.workspace;overlay.hidden=name==='instrument';overlay.scrollTop=0;stopHowItWorks();onWorkspace?.(name);
+    if(name==='how')renderHowItWorks($('workspaceContent'),{onOpenInstrument:()=>{const tab=document.querySelector('[data-workspace="instrument"]');tab.click();tab.focus()}});
     if(name==='coverage'){overlay.hidden=false;renderCoverage()}
     if(name==='logo'){$('workspaceContent').innerHTML='<div class="logoWorkspace"><img class="logoPlate" src="./src/assets/FANTASTIC_logo.png" alt="FANTASTIC logo"></div>'}
   }));

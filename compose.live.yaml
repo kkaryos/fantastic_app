@@ -1,5 +1,6 @@
 # Live version on port 5173, which Cloudflare Tunnel and Tailscale point to.
-# Standalone: it runs the image built and checked with compose.preview.yaml.
+# Standalone: it runs the approved image, tagged fantastic-school:live. Preview
+# builds use another tag, so they never reach the live site by themselves.
 #   docker compose -f compose.live.yaml up -d --no-build
 # Go back to the previous version (container kept as a backup):
 #   docker compose -f compose.live.yaml down && docker start fantastic-app-web-1
@@ -7,7 +8,7 @@ name: fantastic-live
 
 services:
   web:
-    image: fantastic-school:usability-v2
+    image: fantastic-school:live
     pull_policy: never
     restart: unless-stopped
     environment:

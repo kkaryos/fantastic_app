@@ -9,7 +9,7 @@ Run everything from the repository root. There are no npm dependencies and no in
 ```sh
 npm run dev            # dev server at http://127.0.0.1:5173 (static app + read-only /api)
 npm run build          # static build into fantastic-app/dist/
-npm run test           # full suite: tests/run.mjs imports the five test files in sequence
+npm run test           # full suite: tests/run.mjs imports the seven test files in sequence
 npm run import:mcstas -- /abs/path/to/updated.instr   # regenerates src/config/mcstasSnapshot.js
 FANTASTIC_ARCHIVE_TESTS=1 npm test   # also runs archive integration cases (needs runs under fantastic-app/data/)
 ```
@@ -21,6 +21,8 @@ node fantastic-app/tests/physics.test.mjs
 node fantastic-app/tests/library.test.mjs
 node fantastic-app/tests/scene.test.mjs
 node fantastic-app/tests/ui.test.mjs
+node fantastic-app/tests/analyser.test.mjs
+node fantastic-app/tests/howitworks.test.mjs
 node fantastic-app/tests/server.test.mjs    # skips itself when localhost sockets are not permitted
 ```
 
@@ -30,7 +32,7 @@ Docker (from the repo root): `docker compose up -d --build`, `docker compose log
 
 ## Architecture
 
-**Two halves, one origin.** `fantastic-app/` is a dependency-free browser app (native ES modules, WebGL2, no bundler) served by a plain Node HTTP server in `scripts/dev.mjs`. That same server exposes a read-only `/api/*` archive API backed by `backend/library.mjs`. `npm run build` only copies static files; the static build has no `/api`. The navigation exposes only Explore instrument, Plan Q–E and Logo; the experiments and paper-chapter code in `virtualLab.js` is currently unreachable, and the profile menu offers only the research design.
+**Two halves, one origin.** `fantastic-app/` is a dependency-free browser app (native ES modules, WebGL2, no bundler) served by a plain Node HTTP server in `scripts/dev.mjs`. That same server exposes a read-only `/api/*` archive API backed by `backend/library.mjs`. `npm run build` only copies static files; the static build has no `/api`. The navigation exposes only Explore instrument, How it works, Plan Q–E and Logo; the experiments and paper-chapter code in `virtualLab.js` is currently unreachable, and the profile menu offers only the research design.
 
 **Physics pipeline (`src/`).** Geometry is data-first: `src/config/fantasticGeometry.js` holds the research-design profile and the checked-in school-model profile, and `src/config/mcstasSnapshot.js` is generated from the McStas `.instr` file. Pure physics modules (`physics/geometry.js`, `bragg.js`, `neutron.js`, `scattering.js`, `tof.js`, `eventEngine.js`) consume those profiles. `eventEngine.js` builds neutron histories; `tof.js` reconstructs incident energy from detector arrival time. Keep physics free of DOM and WebGL so `tests/physics.test.mjs` can exercise it under Node.
 
@@ -48,6 +50,7 @@ Docker (from the repo root): `docker compose up -d --build`, `docker compose log
 - The 0.500 m detector parameter is arm separation, not flight length; the actual reflected path is computed from geometry.
 - The bundled school model has no filter and no chopper. The chopper (Chapter 3) and filter (Chapter 4) overlays are illustrative and do not gate the full-bank events; `app.js` still triggers them at the old chapter numbers, 4 and 7.
 - Analyser plates are imported as `analyser_width=70 mm`, `analyser_height=30 mm` and displayed transposed (30 mm horizontal × 70 mm vertical). Don't "fix" this apparent swap.
+- Flat and curved analysers are both drawn from `src/scene/analyserShape.js`, never from the selected channel or tube. In curved mode the event engine still places off-centre hits (`segmentY`) on a vertical line, not on that drawn curve.
 - A3 and φ have no control in Explore instrument and stay at 0. Visitor-facing wording and the reasons for lost neutrons live in `src/ui/explain.js`.
 - Imported CSV events are drawn as reconstructed nominal central rays, not individual tracks; only JSON trajectories animate their supplied points.
 - Imports are capped at 500 entries. Archive monitors are capped at 200,000 bins (`MAX_POINTS`).

@@ -75,6 +75,7 @@ The static build is written to `fantastic-app/dist/`. Static hosting includes th
 
 - **Explore instrument:** inspect the spectrometer, animate example neutrons, change wavelengths, channel and camera view, and read why a neutron is lost. The Help link opens a student guide (`fantastic-app/help.html`).
 - **Experiments:** discover and replay stored detector data when local McStas archives are mounted.
+- **How it works:** six short steps and an interactive distance–time diagram that explain the method to students.
 - **Plan Q–E:** explore nominal instrument coverage and channel kinematics.
 - **From paper to instrument:** explore instrument-design chapters, reference figures, and a live time–distance model.
 - **Read-only archive API:** scans approved data folders and serves run metadata and stored detector results; it does not execute simulations or modify source data.
