@@ -2,6 +2,7 @@ import {sourcePosition,guideBounds,emissionCenterS,nominalL1} from '../config/fa
 import {V,add,scale,sub,unit,distance,lerp,scatteringDirection} from './geometry.js';
 import {analyserPosition,radial,tangential,detectorGeometry,filterPosition} from './geometry.js';
 import {braggAngle,normalForPath,planeBraggAngle,reflect} from './bragg.js';
+import {curvedSurfacePoint} from './analyserShape.js';
 import {timedSegments,positionAt} from './tof.js';
 import {speed,energy,processType} from './neutron.js';
 import {momentumTransfer,crystalQ,hklFromUB} from './scattering.js';
@@ -9,7 +10,7 @@ let nextId=1;
 export function filterTransmission(lambdaA,filter){if(!filter)return 1;const t=filter.transmission;return t.max/(1+Math.exp((t.centerA-lambdaA)/t.softnessA))}
 export function makeEvent(g,{lambdaI=3,lambdaF=g.analyser.finalWavelengthA,channel=15,tube=1,segmentY=0,focused=true,A3Rad=0,UB=null,emissionS=emissionCenterS(g),filterEnabled=!!g.filters,absorbAtFilter=false}={}){
   const id=nextId++,bragg=braggAngle(lambdaF,g.analyser.dSpacingA),origin=V(),src=sourcePosition(g),bounds=guideBounds(g),entrance=V(0,0,bounds.entranceZ),exit=V(0,0,bounds.exitZ);
-  const base=analyserPosition(g,channel),analyser=add(base,V(0,segmentY,0));
+  const base=analyserPosition(g,channel),analyser=focused&&segmentY?curvedSurfacePoint(g,channel,bragg,segmentY):add(base,V(0,segmentY,0));
   const geom=detectorGeometry(g,channel,bragg),filterBase=filterPosition(g,channel),filter=filterBase?lerp(origin,analyser,g.filters.radiusM/g.analyser.radiusM):null;
   const tan=tangential(g,channel),target=add(geom.centralRayHit,scale(tan,(tube===1?1:-1)*(g.detector.pairGapM/2+g.detector.illustrativeTargetInsetM)));
   const centralNormal=normalForPath(origin,base,target),normal=focused?normalForPath(origin,analyser,target):centralNormal;

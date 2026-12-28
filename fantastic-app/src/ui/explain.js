@@ -36,7 +36,7 @@ export function lossReason(event){
 const advice={
   'illustrative filter rejection':(n,event)=>`${n} stopped in the filter, which lets through about ${fixed(100*event.filterTransmission,event.filterTransmission<.1?1:0)}% of neutrons at λf = ${fixed(event.lambdaF,2)} Å. A longer final wavelength passes more easily.`,
   'missed active tube':(n,event)=>`${n} missed the detector tubes: at λf = ${fixed(event.lambdaF,2)} Å the crystal reflects them past the end of the tubes. Set the final wavelength to 3.40 Å or more.`,
-  'outside model mosaic acceptance':n=>`${n} hit the outer edge of the curved analyser, where the angle still differs too much from the selected one. At 5.35 Å or more, all three heights are reflected.`,
+  'outside model mosaic acceptance':n=>`${n} hit the outer edge of the curved analyser, where the angle still differs too much from the selected one. From 3.40 to 4.90 Å, all three heights are reflected.`,
   'missed analyser height':n=>`${n} passed above or below the analyser crystal.`,
   'no analyser on this direction':n=>`${n} left in a direction without an analyser, so nothing sends them to a detector. Choose another neutron view to see detections.`,
   'provided as undetected':n=>`${n} are marked as not detected in your file.`

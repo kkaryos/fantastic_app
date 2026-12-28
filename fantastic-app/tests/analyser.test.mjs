@@ -2,7 +2,9 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {profiles} from '../src/config/fantasticGeometry.js';
 import {V,add,sub,scale,dot,norm,distance,degrees,unit,tangential,analyserPosition,detectorGeometry} from '../src/physics/geometry.js';
 import {braggAngle,reflect,normalForPath,planeBraggAngle} from '../src/physics/bragg.js';
-import {analyserPlate,analyserSegments,SEGMENT_GAP_FRACTION} from '../src/scene/analyserShape.js';
+import {analyserPlate,analyserSegments,SEGMENT_GAP_FRACTION} from '../src/physics/analyserShape.js';
+import {createModeEvents} from '../src/physics/eventEngine.js';
+import {lossSummary} from '../src/ui/explain.js';
 import {WebGLScene} from '../src/scene/webgl.js';
 const g=profiles.research,theta=braggAngle(4.2,g.analyser.dSpacingA);
 const close=(a,b,t=1e-9)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);
@@ -55,4 +57,23 @@ test('all 30 analysers share one shape, and selecting one never changes its geom
   const still=(selected,tube,view,curved)=>{const scene=Object.create(WebGLScene.prototype);scene.build(g,selected,toggles,view,new Set(),{},curved,tube,null,[],'single',true,null);const xyz=[];const v=scene.staticGeom.tri;for(let i=0;i<v.length;i+=7)xyz.push(v[i],v[i+1],v[i+2]);return xyz};
   for(const curved of [true,false]){const reference=still(15,1,'analyser',curved);
     for(const [selected,tube,view] of [[4,1,'analyser'],[15,2,'secondary'],[29,1,'full'],[15,1,'journey']])assert.deepEqual(still(selected,tube,view,curved),reference)}
+});
+const settings={lambdaI:3,channel:15,tube:1,A3Rad:0,phiRad:0,bankBatchSize:6,filterEnabled:true};
+const run=(mode,lambdaF,focused)=>{const geometry=structuredClone(g);geometry.analyser.finalWavelengthA=lambdaF;return createModeEvents(geometry,mode,{...settings,lambdaF,focused})};
+test('curved analyser: every ray hits the drawn surface',()=>{
+  let offCentre=0;
+  for(const mode of ['bank','pulse','analyser-scan','focus'])for(const lambdaF of [3.8,4.2,5])for(const e of run(mode,lambdaF,true)){
+    const on=analyserSegments(g,e.channel,e.braggAngle).some(s=>{const d=sub(e.analyser,s.center);return Math.abs(dot(d,s.axes[2]))<1e-9&&Math.abs(dot(d,s.axes[0]))<=.005+1e-9&&Math.abs(dot(d,s.axes[1]))<=.005+1e-9});
+    assert.ok(on,`${mode} ${lambdaF} channel ${e.channel}`);if(distance(e.analyser,analyserPosition(g,e.channel))>1e-6)offCentre++;
+  }
+  assert.ok(offCentre>100);
+});
+test('curved analyser focuses near 4.2 Å, while flat results stay as they were',()=>{
+  const hits=(mode,lambdaF,focused)=>run(mode,lambdaF,focused).filter(e=>e.detected).length;
+  assert.deepEqual([3.8,4.2,5].map(l=>hits('focus',l,true)),[3,3,2]);
+  assert.deepEqual([3.8,4.2,5].map(l=>hits('focus',l,false)),[1,1,1]);
+  for(let step=0;step<=30;step++)assert.equal(hits('focus',3.4+step*.05,true),3);
+  assert.match(lossSummary(run('focus',5,true),{focused:true}).reasons.join(),/From 3\.40 to 4\.90 Å/);
+  assert.equal(hits('pulse',4.2,true),34);assert.equal(hits('analyser-scan',4.2,true),60);
+  const [e]=createModeEvents(g,'focus',{...settings,lambdaF:4.2,focused:false});close(e.analyser.y,-.0315);
 });
