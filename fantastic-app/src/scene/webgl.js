@@ -1,6 +1,7 @@
 import {V,add,sub,scale,unit,cross,dot,distance,lerp,radial,tangential,channelAngle,analyserPosition,filterPosition,detectorGeometry,rotateY,ellipticGuideAperture} from '../physics/geometry.js';
 import {sourcePosition,guideBounds,teachingChoppers} from '../config/fantasticGeometry.js';
-import {braggAngle,normalForPath,reflect} from '../physics/bragg.js';
+import {braggAngle,reflect} from '../physics/bragg.js';
+import {analyserPlate,analyserSegments} from './analyserShape.js';
 import {eventAt} from '../physics/eventEngine.js';
 import {wavelengthColor,speed} from '../physics/neutron.js';
 const shaderVertex=`#version 300 es
@@ -74,10 +75,7 @@ export class WebGLScene{
       if(g.filters&&toggles.filters&&show(`filter-${k}`)){const f=filterPosition(g,k);G.box(f,[t,V(0,1,0),r],[g.filters.widthM/2,g.filters.heightM/2,.002],highlight?rgba(.18,.88,.32,.96*opacity(`filter-${k}`)):rgba(.10,.62,.22,.82*opacity(`filter-${k}`)));pick(`filter-${k}`,`Filter ${k+1}`,f,'filter',g.filters.status)}
       if(toggles.analysers&&show(`analyser-${k}`)){
         if(!analyserScan){
-          const target=highlight?add(det.centralRayHit,scale(t,(selectedTube===1?1:-1)*(g.detector.pairGapM/2+g.detector.illustrativeTargetInsetM))):det.centralRayHit,normal=normalForPath(V(),a,target),ncol=g.analyser.columns,nrow=g.analyser.rows,cellW=g.analyser.widthM/ncol,cellH=g.analyser.heightM/nrow,segmentsVisible=highlight||(focus!=='full'&&ncol*nrow<=36),analyserRed=rgba(.9,.08,.1,1);
-          if(!focused){const vertical=unit(cross(normal,t));G.box(a,[t,vertical,normal],[g.analyser.widthM/2,g.analyser.heightM/2,g.visualization.analyserPlateThicknessM],[...analyserRed.slice(0,3),opacity(`analyser-${k}`)])}
-          else if(segmentsVisible)for(let i=0;i<ncol;i++)for(let j=0;j<nrow;j++){const center=add(a,add(scale(t,(i-(ncol-1)/2)*cellW),V(0,(j-(nrow-1)/2)*cellH,0))),segmentNormal=normalForPath(V(),center,target),segmentV=unit(cross(segmentNormal,t));G.box(center,[t,segmentV,segmentNormal],[cellW*.45,cellH*.45,g.visualization.segmentThicknessM],[...analyserRed.slice(0,3),opacity(`analyser-${k}`)])}
-          else{const vertical=unit(cross(normal,t));G.box(a,[t,vertical,normal],[g.analyser.widthM/2,g.analyser.heightM/2,g.visualization.analyserPlateThicknessM],[...analyserRed.slice(0,3),opacity(`analyser-${k}`)])}
+          this.drawAnalyser(G,g,k,bragg,focused,rgba(.9,.08,.1,opacity(`analyser-${k}`)));
         }
         pick(`analyser-${k}`,`Analyser ${k+1}`,a,'analyser',g.status)
       }
@@ -99,7 +97,7 @@ export class WebGLScene{
     if(animationMode==='analyser-scan'&&toggles.analysers){
       const representative=new Map();for(const e of events)if(e.channel>=0&&!representative.has(e.channel))representative.set(e.channel,e);
       const first=events[0],sampleTime=first?.history?.find(h=>h.state==='SAMPLE')?.timeS??timeS,progress=Math.max(0,Math.min(1,(timeS-(sampleTime-.00028))/.00024)),ease=progress*progress*(3-2*progress);
-      for(let k=0;k<g.analyser.count;k++){if(hiddenIds.has(`analyser-${k}`))continue;const alpha=opacities[`analyser-${k}`]??1,e=representative.get(k),targetLambda=e?.lambdaF??g.analyser.finalWavelengthA,lambda=g.analyser.finalWavelengthA+(targetLambda-g.analyser.finalWavelengthA)*ease,bragg=braggAngle(lambda,g.analyser.dSpacingA),a=analyserPosition(g,k),t=tangential(g,k),det=detectorGeometry(g,k,bragg),target=det.centralRayHit,normal=normalForPath(V(),a,target),ncol=g.analyser.columns,nrow=g.analyser.rows,cellW=g.analyser.widthM/ncol,cellH=g.analyser.heightM/nrow,col=rgba(.9,.08,.1,1);if(!focused){const vertical=unit(cross(normal,t));G.box(a,[t,vertical,normal],[g.analyser.widthM/2,g.analyser.heightM/2,g.visualization.analyserPlateThicknessM],[col[0],col[1],col[2],(k===selected?1:.86)*alpha])}else for(let i=0;i<ncol;i++)for(let j=0;j<nrow;j++){const center=add(a,add(scale(t,(i-(ncol-1)/2)*cellW),V(0,(j-(nrow-1)/2)*cellH,0))),segmentNormal=normalForPath(V(),center,target),vertical=unit(cross(segmentNormal,t));G.box(center,[t,vertical,segmentNormal],[cellW*.45,cellH*.45,g.visualization.segmentThicknessM],[col[0],col[1],col[2],(k===selected?1:.86)*alpha])}}
+      for(let k=0;k<g.analyser.count;k++){if(hiddenIds.has(`analyser-${k}`))continue;const alpha=opacities[`analyser-${k}`]??1,e=representative.get(k),targetLambda=e?.lambdaF??g.analyser.finalWavelengthA,lambda=g.analyser.finalWavelengthA+(targetLambda-g.analyser.finalWavelengthA)*ease,bragg=braggAngle(lambda,g.analyser.dSpacingA);this.drawAnalyser(G,g,k,bragg,focused,rgba(.9,.08,.1,(k===selected?1:.86)*alpha))}
     }
     if(toggles.paths){for(const e of visibleEvents){const alpha=e.channel===selected?1:.70;for(const s of e.segments){if(animationMode==='bank'&&['SOURCE','GUIDE','INCIDENT'].includes(s.state))continue;const col=wavelengthColor(s.lambdaA,colorBand);G.line(s.start,s.end,[col[0],col[1],col[2],alpha])}}}
     const e0=events.find(x=>x.channel===selected)||events[0];
@@ -155,6 +153,11 @@ export class WebGLScene{
       }
     }
     return G}
+  /** One analyser, for both the still bank and the turning one. */
+  drawAnalyser(G,g,index,braggRad,curved,color){
+    if(curved)for(const segment of analyserSegments(g,index,braggRad))G.box(segment.center,segment.axes,[...segment.half,g.visualization.segmentThicknessM],color);
+    else{const plate=analyserPlate(g,index,braggRad);G.box(plate.center,plate.axes,[g.analyser.widthM/2,g.analyser.heightM/2,g.visualization.analyserPlateThicknessM],color)}
+  }
   choppersInFrame(g,camera){
     const source=sourcePosition(g);
     return (g.choppers?.length?g.choppers:teachingChoppers).some(ch=>{

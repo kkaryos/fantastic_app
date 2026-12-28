@@ -3,5 +3,6 @@
 await import('./physics.test.mjs');
 await import('./scene.test.mjs');
 await import('./ui.test.mjs');
+await import('./analyser.test.mjs');
 await import('./library.test.mjs');
 await import('./server.test.mjs');
