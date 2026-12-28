@@ -17,5 +17,7 @@ test('development server serves application and ES modules when socket binding i
     assert.deepEqual(Buffer.from(await google.arrayBuffer()),await readFile(new URL(`../${googleFile}`,import.meta.url)));
     // Every page the header points to opens in the browser instead of downloading.
     for(const [path,type] of [['help.html',/^text\/html/],['src/assets/favicon-48.png',/^image\/png/],['README.md',/^text\/plain/]]){const r=await fetch(`${base}/${path}`);assert.equal(r.status,200,path);assert.match(r.headers.get('content-type'),type,path);await r.arrayBuffer()}
+    // A folder without an index page gives 404 and must not stop the server.
+    assert.equal((await fetch(`${base}/data/`)).status,404);assert.equal((await fetch(`${base}/api/health`)).status,200);
   }finally{proc.kill('SIGTERM')}
 });

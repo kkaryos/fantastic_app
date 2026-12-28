@@ -34,5 +34,7 @@ createServer(async(req,res)=>{try{
   if(pathname.startsWith('/assets/paper/')){base=paperFigures;path=resolve(base,'.'+pathname.slice('/assets/paper'.length))}else{base=root;path=resolve(base,'.'+pathname)}
   if(path!==base&&!path.startsWith(base+sep))throw Object.assign(new Error('Outside project'),{status:403});
   const file=(await stat(path)).isDirectory()?resolve(path,'index.html'):path;
-  res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});res.end(await readFile(file));
+  // Read first: a missing file must give 404, not fail after the 200 header.
+  const content=await readFile(file);
+  res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'});res.end(content);
 }catch(error){if(String(req.url).startsWith('/api/'))json(res,error.status||500,{error:error.message});else{res.writeHead(error.status||404);res.end('Not found')}}}).listen(port,host,()=>console.log(`FANTASTIC: http://${host}:${port}`));
